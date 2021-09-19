@@ -7,5 +7,7 @@ https://github.com/sungjin70/scoped-store-basic-demo
 
 https://github.com/sungjin70/vue-scoped-store-demo
 
+https://github.com/sungjin70/scoped-store-todo-demo
+
 
 
