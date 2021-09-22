@@ -91,7 +91,7 @@ private myData = 'this is my data'
 
 -Default: `null`
 
--Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 속성 명을 명시적으로 지정 할 수 있다.`
+-Description: *스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 속성 명을 명시적으로 지정 할 수 있다.*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -221,7 +221,7 @@ class ComponentB extends Vue {
 
 -Default: `false`
 
--Description: `대상 속성 안에 중첩된 속성의 변화를 감시할지 여부. 내부적으로 ScopedStore는 속성값 변화를 감지하기 위해 Vue의 watch 옵션을 이용한다. deep은 watch의 인자로 사용되므로 더 자세한 내용을 알기 원한다면 본 문헌을 참고하기 바란다. [Vue에서 중첩 데이터를 감시하는 법](https://ui.toast.com/weekly-pick/ko_20190307)`
+-Description: *대상 속성 안에 중첩된 속성의 변화를 감시할지 여부. 내부적으로 ScopedStore는 속성값 변화를 감지하기 위해 Vue의 watch 옵션을 이용한다. deep은 watch의 인자로 사용되므로 더 자세한 내용을 알기 원한다면 본 문헌을 참고하기 바란다. [Vue에서 중첩 데이터를 감시하는 법](https://ui.toast.com/weekly-pick/ko_20190307)*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -330,7 +330,7 @@ myData.someDeep.nestedData2 = 'change nested data2'
 
 -Default: `false`
 
--Description: `watch의 immediate 옵션.`
+-Description: *watch의 immediate 옵션.*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -401,7 +401,7 @@ private myData = 'this is my data'
 
 -Default: `undefined`
 
--Description: `공유할 데이터를 전달하기 직전에 호출되는 콜백함수. 변경이 발생한 속성이 포함된 컴포넌트의 콜백이 호출된다.`
+-Description: *공유할 데이터를 전달하기 직전에 호출되는 콜백함수. 변경이 발생한 속성이 포함된 컴포넌트의 콜백이 호출된다.*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -508,7 +508,7 @@ private myData = 'this is my data'
 
 -Default: `undefined`
 
--Description: `다른 컴포넌트에서 발생한 변경을 수신 측 속성에 설정하기 직전에 호출되는 콜백함수. 변경을 수신하는 속성이 포함된 컴포넌트의 콜백이 호출된다.`
+-Description: *다른 컴포넌트에서 발생한 변경을 수신 측 속성에 설정하기 직전에 호출되는 콜백함수. 변경을 수신하는 속성이 포함된 컴포넌트의 콜백이 호출된다.*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -614,7 +614,7 @@ private myData = 'this is my data'
 
 -Default: `undefined`
 
--Description: `다른 컴포넌트에서 발생한 변경을 수신 측 속성에 설정한 직후에 호출되는 콜백함수. 변경을 수신하는 속성이 포함된 컴포넌트의 콜백이 호출된다. 만약 onBeforeReceive 콜백에서 options.proceed를 false로 설정했다면 이 콜백은 호출되지 안는다`
+-Description: *다른 컴포넌트에서 발생한 변경을 수신 측 속성에 설정한 직후에 호출되는 콜백함수. 변경을 수신하는 속성이 포함된 컴포넌트의 콜백이 호출된다. 만약 onBeforeReceive 콜백에서 options.proceed를 false로 설정했다면 이 콜백은 호출되지 안는다*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -692,3 +692,4 @@ private myData = 'this is my data'
 
 </p>
 </details>  
+
