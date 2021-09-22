@@ -18,13 +18,13 @@ The state managed by globalStore is retained until the application is terminated
 
 ### direction
 
--Type: `'read' | 'write' | 'both'`
+- Type: `'read' | 'write' | 'both'`
 
--Default: `both`
+- Default: `both`
 
--Description: `상태를 공유하는 방향`
+- Description: `상태를 공유하는 방향`
 
--<details>
+- <details>
 <summary>Usage without decoration</summary>
 <p>
 
@@ -62,7 +62,7 @@ The state managed by globalStore is retained until the application is terminated
 </details>  
 
 
--<details>
+- <details>
 <summary>Usage with decoration</summary>
 <p>
 
