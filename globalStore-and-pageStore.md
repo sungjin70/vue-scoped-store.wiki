@@ -28,15 +28,15 @@ The state managed by globalStore is retained until the application is terminated
 <summary>Usage</summary>
 <p>
 
-```c#
-public class Order
-{
-    public int OrderId { get; set; }
-    public int CustomerId { get; set; }
-
-    public List<int> Products { get; set; }
-}
-\```
+속성이 변경된 데이터 수신만 하게하는 예.
+```ts
+  pageStore:{
+    myData:{
+      direction:'read', 
+    },
+  }
+```
+이 경우, myData값을 변경해도 다른 컴퍼넌트로 변경 사항이 전파되지 않는다. 하지만, 다른 컴포넌트에서의 변경 사항은 수신한다.
 
 </p>
 </details>  
