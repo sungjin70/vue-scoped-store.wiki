@@ -413,9 +413,10 @@ private myData = 'this is my data'
   },
   pageStore:{
     myData:{
+	  //myData 값이 변경될 때마다 콜백이 호출됨
       onBeforeSend: function(val, oldVal, options) {
 	    if (someCondition) {
-	    //만약 이 코드가 실행되면 myData의 변경 사항은 공유되지 않는다.
+	    //만약 이 코드가 실행되면 myData의 변경을 공유하지 않는다.
 	      options.proceed = false;
 	    }
         console.log('onBeforeSend for myData', val, oldVal, options);
@@ -433,9 +434,10 @@ private myData = 'this is my data'
   },
   globalStore:{
     myData:{
+	  //myData 값이 변경될 때마다 콜백이 호출됨
       onBeforeSend: function(val, oldVal, options) {
 	    if (someCondition) {
-	    //만약 이 코드가 실행되면 myData의 변경 사항은 공유되지 않는다.
+	    //만약 이 코드가 실행되면 myData의 변경을 공유하지 않는다.
 	      options.proceed = false;
 	    }
         console.log('onBeforeSend for myData', val, oldVal, options);
@@ -457,10 +459,11 @@ private myData = 'this is my data'
   @PageStore()
   private myData = 'my data'
   
+  //myData 값이 변경될 때마다 콜백이 호출됨
   @PageStoreBeforeSend('myData')
   onBeforeSendMyData(val:any, oldVal:any, options:{proceed:boolean}) {
 	if (someCondition) {
-	  //만약 이 코드가 실행되면 myData의 변경 사항은 공유되지 않는다.
+	  //만약 이 코드가 실행되면 myData의 변경을 공유하지 않는다.
 	  options.proceed = false;
 	}
     console.log('onBeforeSendMyData called', val, oldVal, options);
@@ -479,13 +482,12 @@ private myData = 'this is my data'
   @GlobalStoreBeforeSend('myData')
   onBeforeSendMyData(val:any, oldVal:any, options:{proceed:boolean}) {
 	if (someCondition) {
-	  //만약 이 코드가 실행되면 myData의 변경 사항은 공유되지 않는다.
+	  //만약 이 코드가 실행되면 myData의 변경을 공유하지 않는다.
 	  options.proceed = false;
 	}
     console.log('onBeforeSendMyData called', val, oldVal, options);
   }
-  
-	  
+
 ```
 
 </p>
@@ -499,6 +501,8 @@ private myData = 'this is my data'
 
 -Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
 
+-Function Parameter: `val:새 데이터, oldVal: 현재 값, options: proceed의 값을 false로 설정하면 변경 값 수신하지 안음`
+
 -Default: `undefined`
 
 -Description: `다른 컴포넌트에서 발생한 변경을 수신 측 속성에 설정하기 직전에 호출되는 콜백함수. 변경을 수신하는 속성이 포함된 컴포넌트의 콜백이 호출된다.`
@@ -507,6 +511,47 @@ private myData = 'this is my data'
 <summary>Usage without a decorator</summary>
 <p>
 
+`pageStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  pageStore:{
+    myData:{
+	  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+      onBeforeReceive: function(val, oldVal, options) {
+	    if (someCondition) {
+	      //만약 이 코드가 실행되면 myData가 변경 내용을 수신하지 안는다.
+	      options.proceed = false;
+	    }
+        console.log('onBeforeReceive for myData', val, oldVal, options);
+      }
+    },
+  }
+```
+
+`globalStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  globalStore:{
+    myData:{
+	  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+      onBeforeReceive: function(val, oldVal, options) {
+	    if (someCondition) {
+	    //만약 이 코드가 실행되면 myData가 변경 내용을 수신하지 안는다.
+	      options.proceed = false;
+	    }
+        console.log('onBeforeReceive for myData', val, oldVal, options);
+      }
+    },
+  }
+```
 
 </p>
 </details>  
@@ -515,6 +560,42 @@ private myData = 'this is my data'
 <details>
 <summary>Usage with a decorator</summary>
 <p>
+
+`@PageStore decorator`
+```ts
+  @PageStore()
+  private myData = 'my data'
+  
+  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+  @PageStoreBeforeReceive('myData')
+  onBeforeReceiveMyData(val:any, oldVal:any, options:{proceed:boolean}) {
+	if (someCondition) {
+	  //만약 이 코드가 실행되면 myData가 변경 내용을 수신하지 안는다.
+	  options.proceed = false;
+	}
+    console.log('onBeforeReceiveMyData called', val, oldVal, options);
+  }
+	  
+```
+
+
+`@GlobalStore decorator`
+```ts
+
+  @GlobalStore()
+  private myData = 'my data'
+  
+  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+  @GlobalStoreBeforeReceive('myData')
+  onBeforeReceiveMyData(val:any, oldVal:any, options:{proceed:boolean}) {
+	if (someCondition) {
+	  //만약 이 코드가 실행되면 myData가 변경 내용을 수신하지 안는다.
+	  options.proceed = false;
+	}
+    console.log('onBeforeReceiveMyData called', val, oldVal, options);
+  }
+
+```
 
 </p>
 </details>  
@@ -526,14 +607,49 @@ private myData = 'this is my data'
 
 -Type: `function(val:any)`
 
+-Function Parameter: `val:변경된 데이터`
+
 -Default: `undefined`
 
--Description: `다른 컴포넌트에서 발생한 변경을 수신 측 속성에 설정한 직후에 호출되는 콜백함수. 변경을 수신하는 속성이 포함된 컴포넌트의 콜백이 호출된다.`
+-Description: `다른 컴포넌트에서 발생한 변경을 수신 측 속성에 설정한 직후에 호출되는 콜백함수. 변경을 수신하는 속성이 포함된 컴포넌트의 콜백이 호출된다. 만약 onBeforeReceive 콜백에서 options.proceed를 false로 설정했다면 이 콜백은 호출되지 안는다`
 
 <details>
 <summary>Usage without a decorator</summary>
 <p>
 
+`pageStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  pageStore:{
+    myData:{
+	  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+      onReceived: function(val) {
+        console.log('onReceived for myData', val);
+      }
+    },
+  }
+```
+
+`globalStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  globalStore:{
+    myData:{
+	  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+      onReceived: function(val) {
+        console.log('onReceived for myData', val);
+      }
+    },
+  }
+```
 
 </p>
 </details>  
@@ -542,6 +658,34 @@ private myData = 'this is my data'
 <details>
 <summary>Usage with a decorator</summary>
 <p>
+
+`@PageStore decorator`
+```ts
+  @PageStore()
+  private myData = 'my data'
+  
+  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+  @PageStoreReceived('myData')
+  onReceivedMyData(val:any) {
+    console.log('onReceivedMyData called', val);
+  }
+	  
+```
+
+
+`@GlobalStore decorator`
+```ts
+
+  @GlobalStore()
+  private myData = 'my data'
+  
+  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+  @PageStoreReceived('myData')
+  onReceivedMyData(val:any) {
+    console.log('onReceivedMyData called', val);
+  }
+
+```
 
 </p>
 </details>  
