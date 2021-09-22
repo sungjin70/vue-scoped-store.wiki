@@ -19,7 +19,7 @@ globalStore에 의해 관리되는 상태는 어플리케이션이 종료될때�
 -Description: `상태를 공유하는 방향`
 
 <details>
-<summary>Usage without decoration</summary>
+<summary>Usage without a decorator</summary>
 <p>
 
 외부에서 변경된 상태 수신만 하도록 하는 예.
@@ -57,7 +57,7 @@ globalStore에 의해 관리되는 상태는 어플리케이션이 종료될때�
 
 
 <details>
-<summary>Usage with decoration</summary>
+<summary>Usage with a decorator</summary>
 <p>
 
 외부에서 변경된 상태 수신만 하도록 하는 예.
@@ -91,7 +91,7 @@ private myData = 'this is my data'
 -Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
 <details>
-<summary>Usage without decoration</summary>
+<summary>Usage without a decorator</summary>
 <p>
 ComponentA와 ComponentB가 있고 myData 속성을 공유한다고 가정해보자.
 공교롭게도 ComponentB에서는 myData라는 속성을 이미 다른 용도로 사용하고 있어서 myData라는 이름을 사용할 수 없는 경우가 생긴다면 path옵션을 이용해 이 상황을 해결할 수 있다.
@@ -153,7 +153,7 @@ ComponentB에서 myAnotherData의 path를 myData로 지정해서 ComponentA의 m
 
 
 <details>
-<summary>Usage with decoration</summary>
+<summary>Usage with a decorator</summary>
 <p>
 
 `@GlobalStore decorator 사용예`
@@ -218,10 +218,10 @@ class ComponentB extends Vue {
 
 -Default: `false`
 
--Description: `대상 속성 안에 중첩된 속성의 변화를 감시할지 여부.<br />내부적으로 ScopedStore는 속성값 변화를 감지하기 위해 Vue의 watch 옵션을 이용한다. deep은 watch의 인자로 사용되므로 더 자세한 내용을 알기 원한다면 본 문헌을 참고하기 바란다. [Vue에서 중첩 데이터를 감시하는 법](https://ui.toast.com/weekly-pick/ko_20190307)`
+-Description: `대상 속성 안에 중첩된 속성의 변화를 감시할지 여부. 내부적으로 ScopedStore는 속성값 변화를 감지하기 위해 Vue의 watch 옵션을 이용한다. deep은 watch의 인자로 사용되므로 더 자세한 내용을 알기 원한다면 본 문헌을 참고하기 바란다. [Vue에서 중첩 데이터를 감시하는 법](https://ui.toast.com/weekly-pick/ko_20190307)`
 
 <details>
-<summary>Usage without decoration</summary>
+<summary>Usage without a decorator</summary>
 <p>
 
 `pageStore option`
@@ -278,7 +278,7 @@ myData.someDeep.nestedData2 = 'change nested data2'
 
 
 <details>
-<summary>Usage with decoration</summary>
+<summary>Usage with a decorator</summary>
 <p>
 
 `@GlobalStore decorator`
@@ -330,7 +330,7 @@ myData.someDeep.nestedData2 = 'change nested data2'
 -Description: `watch의 immediate 옵션.`
 
 <details>
-<summary>Usage without decoration</summary>
+<summary>Usage without a decorator</summary>
 <p>
 
 `pageStore option`
@@ -366,7 +366,7 @@ myData.someDeep.nestedData2 = 'change nested data2'
 
 
 <details>
-<summary>Usage with decoration</summary>
+<summary>Usage with a decorator</summary>
 <p>
 
 `@GlobalStore decorator`
@@ -396,10 +396,10 @@ private myData = 'this is my data'
 
 -Default: `undefined`
 
--Description: ``
+-Description: `공유할 데이터를 전달하기 직전에 호출되는 콜백함수. 변경이 발생한 속성이 포함된 컴포넌트의 콜백이 호출된다.`
 
 <details>
-<summary>Usage without decoration</summary>
+<summary>Usage without a decorator</summary>
 <p>
 
 
@@ -408,7 +408,7 @@ private myData = 'this is my data'
 
 
 <details>
-<summary>Usage with decoration</summary>
+<summary>Usage with a decorator</summary>
 <p>
 
 </p>
@@ -424,10 +424,10 @@ private myData = 'this is my data'
 
 -Default: `undefined`
 
--Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
+-Description: `다른 컴포넌트에서 발생한 변경을 수신 측 속성에 설정하기 직전에 호출되는 콜백함수. 변경을 수신하는 속성이 포함된 컴포넌트의 콜백이 호출된다.`
 
 <details>
-<summary>Usage without decoration</summary>
+<summary>Usage without a decorator</summary>
 <p>
 
 
@@ -436,7 +436,7 @@ private myData = 'this is my data'
 
 
 <details>
-<summary>Usage with decoration</summary>
+<summary>Usage with a decorator</summary>
 <p>
 
 </p>
@@ -451,10 +451,10 @@ private myData = 'this is my data'
 
 -Default: `undefined`
 
--Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
+-Description: `다른 컴포넌트에서 발생한 변경을 수신 측 속성에 설정한 직후에 호출되는 콜백함수. 변경을 수신하는 속성이 포함된 컴포넌트의 콜백이 호출된다.`
 
 <details>
-<summary>Usage without decoration</summary>
+<summary>Usage without a decorator</summary>
 <p>
 
 
@@ -463,7 +463,7 @@ private myData = 'this is my data'
 
 
 <details>
-<summary>Usage with decoration</summary>
+<summary>Usage with a decorator</summary>
 <p>
 
 </p>
