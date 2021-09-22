@@ -9,5 +9,7 @@ https://github.com/sungjin70/vue-scoped-store-demo
 
 https://github.com/sungjin70/scoped-store-todo-demo
 
+https://github.com/sungjin70/scoped-store-todo-demo-wod
+
 
 
