@@ -24,7 +24,7 @@ The state managed by globalStore is retained until the application is terminated
 
 -Description: `상태를 공유하는 방향`
 
-<details>
+-<details>
 <summary>Usage without decoration</summary>
 <p>
 
@@ -62,7 +62,7 @@ The state managed by globalStore is retained until the application is terminated
 </details>  
 
 
-<details>
+-<details>
 <summary>Usage with decoration</summary>
 <p>
 
@@ -96,7 +96,7 @@ private myData = 'this is my data'
 
 -Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
-<details>
+-<details>
 <summary>Usage without decoration</summary>
 <p>
 
@@ -105,7 +105,7 @@ private myData = 'this is my data'
 </details>  
 
 
-<details>
+-<details>
 <summary>Usage with decoration</summary>
 <p>
 
@@ -124,7 +124,7 @@ private myData = 'this is my data'
 
 -Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
-<details>
+-<details>
 <summary>Usage without decoration</summary>
 <p>
 
@@ -133,7 +133,7 @@ private myData = 'this is my data'
 </details>  
 
 
-<details>
+-<details>
 <summary>Usage with decoration</summary>
 <p>
 
@@ -151,7 +151,7 @@ private myData = 'this is my data'
 
 -Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
-<details>
+-<details>
 <summary>Usage without decoration</summary>
 <p>
 
@@ -160,7 +160,7 @@ private myData = 'this is my data'
 </details>  
 
 
-<details>
+-<details>
 <summary>Usage with decoration</summary>
 <p>
 
@@ -179,7 +179,7 @@ private myData = 'this is my data'
 
 -Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
-<details>
+-<details>
 <summary>Usage without decoration</summary>
 <p>
 
@@ -188,7 +188,7 @@ private myData = 'this is my data'
 </details>  
 
 
-<details>
+-<details>
 <summary>Usage with decoration</summary>
 <p>
 
@@ -207,7 +207,7 @@ private myData = 'this is my data'
 
 -Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
-<details>
+-<details>
 <summary>Usage without decoration</summary>
 <p>
 
@@ -216,7 +216,7 @@ private myData = 'this is my data'
 </details>  
 
 
-<details>
+-<details>
 <summary>Usage with decoration</summary>
 <p>
 
@@ -234,15 +234,16 @@ private myData = 'this is my data'
 
 -Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
-<details>
+-<details>
 <summary>Usage without decoration</summary>
 <p>
+
 
 </p>
 </details>  
 
 
-<details>
+-<details>
 <summary>Usage with decoration</summary>
 <p>
 
