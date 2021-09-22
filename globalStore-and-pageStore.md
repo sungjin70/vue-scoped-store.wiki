@@ -17,11 +17,11 @@ The state managed by globalStore is retained until the application is terminated
 
 ### direction
 
-- Type: `'read' | 'write' | 'both'`
+-Type: `'read' | 'write' | 'both'`
 
-- Default: `both`
+-Default: `both`
 
-- Description: `상태를 공유하는 방향`
+-Description: `상태를 공유하는 방향`
 
 <details>
 <summary>Usage without decoration</summary>
@@ -165,7 +165,7 @@ ComponentB에서 myAnotherData의 path를 myData로 지정해서 ComponentA의 m
 ```ts
 
 @Component
-export default class ComponentA extends Vue {
+class ComponentA extends Vue {
 	@GlobalStore()
 	private myData:"this is myData"
 
@@ -174,7 +174,7 @@ export default class ComponentA extends Vue {
 ...
 
 @Component
-export default class ComponentB extends Vue {
+class ComponentB extends Vue {
 
 	private myData:"this data is being used in another way"
 	
@@ -190,7 +190,7 @@ export default class ComponentB extends Vue {
 ```ts
 
 @Component
-export default class ComponentA extends Vue {
+class ComponentA extends Vue {
 	@PageStore()
 	private myData:"this is myData"
 
@@ -199,7 +199,7 @@ export default class ComponentA extends Vue {
 ...
 
 @Component
-export default class ComponentB extends Vue {
+class ComponentB extends Vue {
 
 	private myData:"this data is being used in another way"
 	
@@ -207,7 +207,6 @@ export default class ComponentB extends Vue {
 	private myAnotherData:""
 
 }
-
 
 ```
 
@@ -220,16 +219,64 @@ export default class ComponentB extends Vue {
 
 ### deep
 
-- Type: `string`
+-Type: `boolean`
 
-- Default: `null`
+-Default: `false`
 
--Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
+-Description: `대상 속성 안에 중첩된 속성의 변화를 감시할지 여부.<br />내부적으로 ScopedStore는 속성값 변화를 감지하기 위해 Vue의 watch 옵션을 이용한다. deep은 watch의 인자로 사용되므로 더 자세한 내용을 알기 원한다면 본 문헌을 참고하기 바란다. [Vue에서 중첩 데이터를 감시하는 법](https://ui.toast.com/weekly-pick/ko_20190307)`
 
 <details>
 <summary>Usage without decoration</summary>
 <p>
 
+`pageStore option`
+```js
+  data: function () {
+    return {
+      myData:{
+	    data1:'some data',
+		someDeep: {
+		  nestedData1:'nested data1',
+		  nestedData2:'nested data2'
+		}
+	  }
+    }
+  },
+  pageStore:{
+    myData:{
+      deep:true, 
+    },
+  }
+```
+
+`globalStore option`
+```js
+  data: function () {
+    return {
+      myData:{
+	    data1:'some data',
+		someDeep: {
+		  nestedData1:'nested data1',
+		  nestedData2:'nested data2'
+		}
+	  }
+    }
+  },
+  globalStore:{
+    myData:{
+      deep:true, 
+    },
+  }
+```
+
+이 코드에서 myData안의 내부 속성값이 변경될 경우 기본적으로 ScopedStore는 감지하지 못한다.
+```
+myData.data1 = 'change some'
+myData.someDeep.nestedData1 = 'change nested data1'
+myData.someDeep.nestedData2 = 'change nested data2'
+```
+이런 경우 deep을 true로 설정하면 오브젝트의 내부 변화도 감지하여 상태 공유가 이루어진다.
+[to-do 데모](https://github.com/sungjin70/scoped-store-todo-demo-wod)의 ToDoFilter.vue에서 deep 옵션을 사용하므로 참고하기 바란다.
 
 </p>
 </details>  
@@ -238,6 +285,39 @@ export default class ComponentB extends Vue {
 <details>
 <summary>Usage with decoration</summary>
 <p>
+`@GlobalStore decorator`
+```ts
+@GlobalStore({deep:true'})
+private myData = {
+	    data1:'some data',
+		someDeep: {
+		  nestedData1:'nested data1',
+		  nestedData2:'nested data2'
+		}
+	  }
+	  
+```
+
+`@PageStore decorator`
+```ts
+@PageStore({direction:'read'})
+private myData = {
+	    data1:'some data',
+		someDeep: {
+		  nestedData1:'nested data1',
+		  nestedData2:'nested data2'
+		}
+	  }
+	  
+```
+이 코드에서 myData안의 내부 속성값이 변경될 경우 기본적으로 ScopedStore는 감지하지 못한다.
+```
+myData.data1 = 'change some'
+myData.someDeep.nestedData1 = 'change nested data1'
+myData.someDeep.nestedData2 = 'change nested data2'
+```
+이런 경우 deep을 true로 설정하면 오브젝트의 내부 변화도 감지하여 상태 공유가 이루어진다.
+[to-do 데모](https://github.com/sungjin70/scoped-store-todo-demo)의 ToDoFilter.vue에서 deep 옵션을 사용하므로 참고하기 바란다.
 
 </p>
 </details>  
@@ -247,11 +327,11 @@ export default class ComponentB extends Vue {
 
 ### immediate
 
-- Type: `string`
+-Type: `string`
 
-- Default: `null`
+-Default: `null`
 
-- Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
+-Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
 <details>
 <summary>Usage without decoration</summary>
@@ -275,11 +355,11 @@ export default class ComponentB extends Vue {
 
 ### onBeforeSend
 
-- Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
+-Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
 
-- Default: `undefined`
+-Default: `undefined`
 
-- Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
+-Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
 <details>
 <summary>Usage without decoration</summary>
@@ -303,11 +383,11 @@ export default class ComponentB extends Vue {
 
 ### onBeforeReceive
 
-- Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
+-Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
 
-- Default: `undefined`
+-Default: `undefined`
 
-- Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
+-Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
 <details>
 <summary>Usage without decoration</summary>
@@ -330,11 +410,11 @@ export default class ComponentB extends Vue {
 
 ### onReceived
 
-- Type: `function(val:any)`
+-Type: `function(val:any)`
 
-- Default: `undefined`
+-Default: `undefined`
 
-- Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
+-Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
 <details>
 <summary>Usage without decoration</summary>
