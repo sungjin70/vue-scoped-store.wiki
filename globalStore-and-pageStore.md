@@ -275,7 +275,7 @@ myData.data1 = 'change some'
 myData.someDeep.nestedData1 = 'change nested data1'
 myData.someDeep.nestedData2 = 'change nested data2'
 ```
-이런 경우 deep을 true로 설정하면 오브젝트의 내부 변화도 감지하여 상태 공유가 이루어진다.
+이런 경우 deep을 true로 설정하면 ScopedStore가 오브젝트의 내부 변화도 감지하여 상태 공유가 이루어진다.
 [to-do 데모](https://github.com/sungjin70/scoped-store-todo-demo-wod)의 ToDoFilter.vue에서 deep 옵션을 사용하므로 참고하기 바란다.
 
 </p>
@@ -288,7 +288,7 @@ myData.someDeep.nestedData2 = 'change nested data2'
 
 `@GlobalStore decorator`
 ```ts
-@GlobalStore({deep:true'})
+@GlobalStore({deep:true})
 private myData = {
 	    data1:'some data',
 		someDeep: {
@@ -301,7 +301,7 @@ private myData = {
 
 `@PageStore decorator`
 ```ts
-@PageStore({direction:'read'})
+@PageStore({deep:true})
 private myData = {
 	    data1:'some data',
 		someDeep: {
@@ -317,7 +317,7 @@ myData.data1 = 'change some'
 myData.someDeep.nestedData1 = 'change nested data1'
 myData.someDeep.nestedData2 = 'change nested data2'
 ```
-이런 경우 deep을 true로 설정하면 오브젝트의 내부 변화도 감지하여 상태 공유가 이루어진다.
+이런 경우 deep을 true로 설정하면 ScopedStore가 오브젝트의 내부 변화도 감지하여 상태 공유가 이루어진다.
 [to-do 데모](https://github.com/sungjin70/scoped-store-todo-demo)의 ToDoFilter.vue에서 deep 옵션을 사용하므로 참고하기 바란다.
 
 </p>
@@ -328,16 +328,43 @@ myData.someDeep.nestedData2 = 'change nested data2'
 
 ### immediate
 
--Type: `string`
+-Type: `boolean`
 
--Default: `null`
+-Default: `false`
 
--Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
+-Description: `watch의 immediate 옵션.`
 
 <details>
 <summary>Usage without decoration</summary>
 <p>
 
+`pageStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  pageStore:{
+    myData:{
+      immediate:true, 
+    },
+  }
+```
+
+`globalStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  globalStore:{
+    myData:{
+      immediate:true
+    },
+  }
+```
 
 </p>
 </details>  
@@ -346,6 +373,20 @@ myData.someDeep.nestedData2 = 'change nested data2'
 <details>
 <summary>Usage with decoration</summary>
 <p>
+
+`@GlobalStore decorator`
+```ts
+@GlobalStore({immediate:true})
+private myData = 'this is my data'
+	  
+```
+
+`@PageStore decorator`
+```ts
+@PageStore({immediate:true})
+private myData = 'this is my data'
+	  
+```
 
 </p>
 </details>  
@@ -360,7 +401,7 @@ myData.someDeep.nestedData2 = 'change nested data2'
 
 -Default: `undefined`
 
--Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
+-Description: ``
 
 <details>
 <summary>Usage without decoration</summary>
