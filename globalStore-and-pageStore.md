@@ -29,6 +29,7 @@ The state managed by globalStore is retained until the application is terminated
 <p>
 
 외부에서 변경된 상태 수신만 하도록 하는 예.
+
 `pageStore option`
 ```js
   data: function () {
