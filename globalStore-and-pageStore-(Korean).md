@@ -390,6 +390,46 @@ private myData = 'this is my data'
 </details>  
 
 
+### isPage
+
+-Type: `boolean`
+
+-Default: `false`
+
+-Description: *컴포넌트가 페이지 임을 알림. pageStore 전용 옵션. isPage가 지정되면 pageStore로 관리되는 속성들은 해당 컴포넌트가 destory될 때 같이 소멸됨*
+
+<details>
+<summary>Usage without a decorator</summary>
+<p>
+
+`pageStore option`
+```js
+  pageStore:{
+    isPage:true
+	...
+  }
+```
+
+</p>
+</details>  
+
+
+<details>
+<summary>Usage with a decorator</summary>
+<p>
+
+
+`@PageStore decorator`
+```ts
+  @AsPage()
+  private isPage = true
+	  
+```
+
+</p>
+</details>  
+
+
 
 <br />
 
