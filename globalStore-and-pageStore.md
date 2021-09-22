@@ -26,6 +26,26 @@ The state managed by globalStore is retained until the application is terminated
 | onReceived | 속성 값을 수신한 후 발생하는 콜백 | function(val:any) | |
 
 
+###direction
+-Type: `'read' | 'write' | 'both'`
+-Default: 'both`
+-Description: 상태를 공유하는 방법 
+<details>
+<summary>Usage</summary>
+<p>
+
+```c#
+public class Order
+{
+    public int OrderId { get; set; }
+    public int CustomerId { get; set; }
+
+    public List<int> Products { get; set; }
+}
+\```
+
+</p>
+</details>  
 
 
 
