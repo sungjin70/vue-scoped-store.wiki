@@ -20,7 +20,7 @@ The state managed by globalStore is retained until the application is terminated
 
 -Type: `'read' | 'write' | 'both'`
 
--Default: `'both``
+-Default: `both`
 
 -Description: `상태를 공유하는 방향`
 
@@ -44,7 +44,7 @@ The state managed by globalStore is retained until the application is terminated
 <p>
 
 속성이 변경된 데이터 수신만 하게하는 예.
-```ts
+```js
   data: function () {
     return {
       myData:'this is my data'
@@ -76,12 +76,6 @@ The state managed by globalStore is retained until the application is terminated
 <summary>Usage with decoration</summary>
 <p>
 
-속성이 변경된 데이터 수신만 하게하는 예.
-```ts
-  @GlobalStore({direction:'read'})
-  private myData = 'this is my data';
-```
-이 경우, myData값을 변경해도 다른 컴퍼넌트로 변경 사항이 전파되지 않는다. 하지만, 다른 컴포넌트에서의 변경 사항은 수신한다.
 
 </p>
 </details>  
@@ -90,21 +84,6 @@ The state managed by globalStore is retained until the application is terminated
 <details>
 <summary>Usage without decoration</summary>
 <p>
-
-속성이 변경된 데이터 수신만 하게하는 예.
-```ts
-  data: function () {
-    return {
-      myData:'this is my data'
-    }
-  },
-  pageStore:{
-    myData:{
-      direction:'read', 
-    },
-  }
-```
-이 경우, myData값을 변경해도 다른 컴퍼넌트로 변경 사항이 전파되지 않는다. 하지만, 다른 컴포넌트에서의 변경 사항은 수신한다.
 
 </p>
 </details>  
