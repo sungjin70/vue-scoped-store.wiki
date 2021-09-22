@@ -15,18 +15,8 @@ The state managed by globalStore is retained until the application is terminated
 
 
 
-|   속성 이름    |     설명      | 사용 가능한 값 |     sample    |
-| ------------- | ------------- | ------------- | ------------- |
-| direction | 상태를 공유하는 방법  | read / write / both<br />default:both |  direction:'read'  |
-| path  | 속성 경로. 컴포넌트 안에 선언된 변수이름과 공유하는 변수이름 달라야 할 경우 사용 | 공유 속성 경로<br />default:null |  path:'myPropertyName'  |
-| deep | 중첩된 변수들의 변화를 감시할지여부  | true / false<br />default:false |    |
-| immediate | watch의 옵션 | true / false<br />default:false |    |
-| onBeforeSend | 속성 값을 전송하기 직전에 발생하는 콜백 | function(val:any, oldVal:any, options:{proceed:boolean}) | |
-| onBeforeReceive | 속성 값을 수신하기 전에 발생하는 콜백 | function(val:any, oldVal:any, options:{proceed:boolean}) | |
-| onReceived | 속성 값을 수신한 후 발생하는 콜백 | function(val:any) | |
 
-
-###direction
+### direction
 -Type: `'read' | 'write' | 'both'`
 -Default: 'both`
 -Description: 상태를 공유하는 방법 
