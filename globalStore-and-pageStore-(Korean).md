@@ -4,7 +4,7 @@ globalStore와 pageStore의 ScopedStore가 제공하는 주요 상태관리 컨�
 <br />
 globalStore에 의해 관리되는 상태는 어플리케이션이 종료될때까지 보존되는 반면 pageStore에 의해 관리되는 상태는 페이지 이동을 하면 사라진다.
 <br />
-이 차이를 제외하면 globalStore와 pageStore에서 사용할 수 있는 옵션이 같기 때문에 동일한 테이블에 지원 속성들을 나열하였다.
+이 차이를 제외하면 globalStore와 pageStore에서 사용할 수 있는 옵션이 같기 때문에 지원 속성들을 같이 나열하였다.
 
 >@GlobalStore와 @PageStore는 globalStore와 pageStore 컨테이너를 직접 다루지않고 타입스크립트에서 간편하기 상테관리를 하기위한 데코레이터 들이다. 
 >@GlobalStore와 @PageStore로 작성한 코드는 빌드 후에 globalStore와 pageStore 컨테이너를 이용하는 자바스크립트로 전환된다.
