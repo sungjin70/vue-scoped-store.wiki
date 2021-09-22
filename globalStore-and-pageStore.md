@@ -63,6 +63,7 @@ The state managed by globalStore is retained until the application is terminated
 
 
 
+
 ### path
 
 -Type: `string`
