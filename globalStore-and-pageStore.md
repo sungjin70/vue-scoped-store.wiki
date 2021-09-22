@@ -25,7 +25,6 @@ The state managed by globalStore is retained until the application is terminated
 - Description: `상태를 공유하는 방향`
 
 - <details><summary>Usage without decoration</summary>
-<p>
 
 외부에서 변경된 상태 수신만 하도록 하는 예.
 `pageStore option`
@@ -57,7 +56,6 @@ The state managed by globalStore is retained until the application is terminated
 ```
 이 경우, myData값을 변경해도 다른 컴퍼넌트로 변경 사항이 전파되지 않는다. 하지만, 다른 컴포넌트에서의 변경 사항은 수신한다.
 
-</p>
 </details>  
 
 
