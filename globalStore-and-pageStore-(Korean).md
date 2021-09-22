@@ -22,8 +22,6 @@ globalStore에 의해 관리되는 상태는 어플리케이션이 종료될때�
 <summary>Usage without a decorator</summary>
 <p>
 
-외부에서 변경된 상태 수신만 하도록 하는 예.
-
 `pageStore option`
 ```js
   data: function () {
