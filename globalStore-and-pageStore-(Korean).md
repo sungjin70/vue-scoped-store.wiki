@@ -111,7 +111,7 @@ var ComponentA = new Vue({
 var ComponentB = new Vue({
   data: () => ({
     myData:"this data is being used in another way",
-	myAnotherData:""
+    myAnotherData:""
   }),
   pageStore:{
     myAnotherData:{path:'myData'}
@@ -136,7 +136,7 @@ var ComponentA = new Vue({
 var ComponentB = new Vue({
   data: () => ({
     myData:"this data is being used in another way",
-	myAnotherData:""
+    myAnotherData:""
   }),
   globalStore:{
     myAnotherData:{path:'myData'}
@@ -160,8 +160,8 @@ ComponentB에서 myAnotherData의 path를 myData로 지정해서 ComponentA의 m
 
 @Component
 class ComponentA extends Vue {
-	@GlobalStore()
-	private myData:"this is myData"
+    @GlobalStore()
+    private myData:"this is myData"
 
 }
 
@@ -170,10 +170,10 @@ class ComponentA extends Vue {
 @Component
 class ComponentB extends Vue {
 
-	private myData:"this data is being used in another way"
+    private myData:"this data is being used in another way"
 	
-	@GlobalStore({path:'myData'})
-	private myAnotherData:""
+    @GlobalStore({path:'myData'})
+    private myAnotherData:""
 
 }
 
@@ -185,8 +185,8 @@ class ComponentB extends Vue {
 
 @Component
 class ComponentA extends Vue {
-	@PageStore()
-	private myData:"this is myData"
+    @PageStore()
+    private myData:"this is myData"
 
 }
 
@@ -195,10 +195,10 @@ class ComponentA extends Vue {
 @Component
 class ComponentB extends Vue {
 
-	private myData:"this data is being used in another way"
+    private myData:"this data is being used in another way"
 	
-	@PageStore({path:'myData'})
-	private myAnotherData:""
+    @PageStore({path:'myData'})
+    private myAnotherData:""
 
 }
 
