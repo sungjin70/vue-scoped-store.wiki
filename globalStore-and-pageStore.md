@@ -394,6 +394,8 @@ private myData = 'this is my data'
 
 -Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
 
+-Function Parameter: `val:변경된 데이터, oldVal: 변경 전 값, options: proceed의 값을 false로 설정하면 변경 값 전달을 하지 안음`
+
 -Default: `undefined`
 
 -Description: `공유할 데이터를 전달하기 직전에 호출되는 콜백함수. 변경이 발생한 속성이 포함된 컴포넌트의 콜백이 호출된다.`
@@ -402,6 +404,45 @@ private myData = 'this is my data'
 <summary>Usage without a decorator</summary>
 <p>
 
+`pageStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  pageStore:{
+    myData:{
+      onBeforeSend: function(val, oldVal, options) {
+	    if (someCondition) {
+	    //만약 이 코드가 실행되면 myData의 변경 사항은 공유되지 않는다.
+	      options.proceed = false;
+	    }
+        console.log('onBeforeSend for myData', val, oldVal, options);
+      }
+    },
+  }
+```
+
+`globalStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  globalStore:{
+    myData:{
+      onBeforeSend: function(val, oldVal, options) {
+	    if (someCondition) {
+	    //만약 이 코드가 실행되면 myData의 변경 사항은 공유되지 않는다.
+	      options.proceed = false;
+	    }
+        console.log('onBeforeSend for myData', val, oldVal, options);
+      }
+    },
+  }
+```
 
 </p>
 </details>  
@@ -410,6 +451,42 @@ private myData = 'this is my data'
 <details>
 <summary>Usage with a decorator</summary>
 <p>
+
+`@PageStore decorator`
+```ts
+  @PageStore()
+  private myData = 'my data'
+  
+  @PageStoreBeforeSend('myData')
+  onBeforeSendMyData(val:any, oldVal:any, options:{proceed:boolean}) {
+	if (someCondition) {
+	  //만약 이 코드가 실행되면 myData의 변경 사항은 공유되지 않는다.
+	  options.proceed = false;
+	}
+    console.log('onBeforeSendMyData called', val, oldVal, options);
+  }
+	  
+```
+
+
+`@GlobalStore decorator`
+```ts
+
+  @GlobalStore()
+  private myData = 'my data'
+  
+  //myData 값이 변경될 때마다 콜백이 호출됨
+  @GlobalStoreBeforeSend('myData')
+  onBeforeSendMyData(val:any, oldVal:any, options:{proceed:boolean}) {
+	if (someCondition) {
+	  //만약 이 코드가 실행되면 myData의 변경 사항은 공유되지 않는다.
+	  options.proceed = false;
+	}
+    console.log('onBeforeSendMyData called', val, oldVal, options);
+  }
+  
+	  
+```
 
 </p>
 </details>  
