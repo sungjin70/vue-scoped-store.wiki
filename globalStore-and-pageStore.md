@@ -18,19 +18,20 @@ The state managed by globalStore is retained until the application is terminated
 
 ### direction
 
-- Type: `'read' | 'write' | 'both'`
+-Type: `'read' | 'write' | 'both'`
 
-- Default: `both`
+-Default: `both`
 
-- Description: `상태를 공유하는 방향`
+-Description: `상태를 공유하는 방향`
 
-- <details><summary>Usage without decoration</summary>
+<details>
+<summary>Usage without decoration</summary>
 
 외부에서 변경된 상태 수신만 하도록 하는 예.
 
 `pageStore option`
 
-\```js
+```js
   data: function () {
     return {
       myData:'this is my data'
@@ -41,10 +42,10 @@ The state managed by globalStore is retained until the application is terminated
       direction:'read', 
     },
   }
-\```
+```
 
 `globalStore option`
-/```js
+```js
   data: function () {
     return {
       myData:'this is my data'
@@ -55,7 +56,7 @@ The state managed by globalStore is retained until the application is terminated
       direction:'read', 
     },
   }
-/```
+```
 이 경우, myData값을 변경해도 다른 컴퍼넌트로 변경 사항이 전파되지 않는다. 하지만, 다른 컴포넌트에서의 변경 사항은 수신한다.
 
 </details>  
