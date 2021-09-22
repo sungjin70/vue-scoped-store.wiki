@@ -285,6 +285,7 @@ myData.someDeep.nestedData2 = 'change nested data2'
 <details>
 <summary>Usage with decoration</summary>
 <p>
+
 `@GlobalStore decorator`
 ```ts
 @GlobalStore({deep:true'})
