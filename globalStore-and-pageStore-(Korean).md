@@ -18,7 +18,7 @@ globalStore에 의해 관리되는 상태는 어플리케이션이 종료될때�
 
 -Default: `both`
 
--Description: 상태의 흐름을 설정. 기본적으로 속성들은 상태를 서로 송신과 수신을 하지만 필요에 따라 송신만 하거나 수신만하도록 할 수 있음
+-Description: *상태의 흐름을 설정. 기본적으로 속성들은 상태를 서로 송신과 수신을 하지만 필요에 따라 송신만 하거나 수신만하도록 할 수 있음*
 
 <details>
 <summary>Usage without a decorator</summary>
