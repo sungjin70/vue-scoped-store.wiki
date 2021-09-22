@@ -24,9 +24,11 @@ The state managed by globalStore is retained until the application is terminated
 
 - Description: `상태를 공유하는 방향`
 
-- <details><summary>Usage without decoration</summary>
+<details>
+<summary>Usage without decoration</summary>
 
 외부에서 변경된 상태 수신만 하도록 하는 예.
+
 `pageStore option`
 ```js
   data: function () {
