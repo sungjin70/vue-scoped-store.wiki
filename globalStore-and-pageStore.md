@@ -63,7 +63,7 @@ The state managed by globalStore is retained until the application is terminated
 
 
 
-<p>
+<p></p>
 ### path
 
 -Type: `string`
@@ -87,6 +87,4 @@ The state managed by globalStore is retained until the application is terminated
 
 </p>
 </details>  
-
-</p>
 
