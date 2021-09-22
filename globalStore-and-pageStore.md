@@ -17,9 +17,13 @@ The state managed by globalStore is retained until the application is terminated
 
 
 ### direction
+
 -Type: `'read' | 'write' | 'both'`
+
 -Default: 'both`
+
 -Description: 상태를 공유하는 방법 
+
 <details>
 <summary>Usage</summary>
 <p>
