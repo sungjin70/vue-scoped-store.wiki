@@ -28,21 +28,11 @@ The state managed by globalStore is retained until the application is terminated
 <summary>Usage with decoration</summary>
 <p>
 
-속성이 변경된 데이터 수신만 하게하는 예.
-<details>
-<summary>@GlobalStore</summary>
+외부에서 변경된 상태 수신만 하도록 하는 예.
 ```ts
   @GlobalStore({direction:'read'})
   private myData = 'this is my data';
 ```
-</details>  
-<details>
-<summary>@PageStore</summary>
-```ts
-  @GlobalStore({direction:'read'})
-  private myData = 'this is my data';
-```
-</details>  
 이 경우, myData값을 변경해도 다른 컴퍼넌트로 변경 사항이 전파되지 않는다. 하지만, 다른 컴포넌트에서의 변경 사항은 수신한다.
 
 </p>
@@ -53,7 +43,8 @@ The state managed by globalStore is retained until the application is terminated
 <summary>Usage without decoration</summary>
 <p>
 
-속성이 변경된 데이터 수신만 하게하는 예.
+외부에서 변경된 상태 수신만 하도록 하는 예.
+`pageStore option`
 ```js
   data: function () {
     return {
@@ -66,6 +57,33 @@ The state managed by globalStore is retained until the application is terminated
     },
   }
 ```
+
+`globalStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  globalStore:{
+    myData:{
+      direction:'read', 
+    },
+  }
+```
+
+`@GlobalStore decorator`
+```js
+@GlobalStore({direction:'read')
+private myData = 'this is my data'
+```
+
+`@PageStore decorator`
+```js
+@PageStore({direction:'read')
+private myData = 'this is my data'
+```
+
 이 경우, myData값을 변경해도 다른 컴퍼넌트로 변경 사항이 전파되지 않는다. 하지만, 다른 컴포넌트에서의 변경 사항은 수신한다.
 
 </p>
