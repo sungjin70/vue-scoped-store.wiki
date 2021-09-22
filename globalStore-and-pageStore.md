@@ -237,7 +237,6 @@ private myData = 'this is my data'
 <details>
 <summary>Usage without decoration</summary>
 <p>
-This is Test
 
 </p>
 </details>  
