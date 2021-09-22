@@ -18,11 +18,11 @@ The state managed by globalStore is retained until the application is terminated
 
 ### direction
 
--Type: `'read' | 'write' | 'both'`
+- Type: `'read' | 'write' | 'both'`
 
--Default: `both`
+- Default: `both`
 
--Description: `상태를 공유하는 방향`
+- Description: `상태를 공유하는 방향`
 
 <details>
 <summary>Usage without decoration</summary>
@@ -90,11 +90,11 @@ private myData = 'this is my data'
 
 ### path
 
--Type: `string`
+- Type: `string`
 
--Default: `null`
+- Default: `null`
 
--Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
+- Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
 <details>
 <summary>Usage without decoration</summary>
@@ -118,9 +118,9 @@ private myData = 'this is my data'
 
 ### deep
 
--Type: `string`
+- Type: `string`
 
--Default: `null`
+- Default: `null`
 
 -Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
@@ -145,11 +145,11 @@ private myData = 'this is my data'
 
 ### immediate
 
--Type: `string`
+- Type: `string`
 
--Default: `null`
+- Default: `null`
 
--Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
+- Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
 <details>
 <summary>Usage without decoration</summary>
@@ -173,11 +173,11 @@ private myData = 'this is my data'
 
 ### onBeforeSend
 
--Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
+- Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
 
--Default: `undefined`
+- Default: `undefined`
 
--Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
+- Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
 <details>
 <summary>Usage without decoration</summary>
@@ -201,11 +201,11 @@ private myData = 'this is my data'
 
 ### onBeforeReceive
 
--Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
+- Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
 
--Default: `undefined`
+- Default: `undefined`
 
--Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
+- Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
 <details>
 <summary>Usage without decoration</summary>
@@ -228,11 +228,11 @@ private myData = 'this is my data'
 
 ### onReceived
 
--Type: `function(val:any)`
+- Type: `function(val:any)`
 
--Default: `undefined`
+- Default: `undefined`
 
--Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
+- Description: `스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 송성 명을 명시적으로 지정 할 수 있다.`
 
 <details>
 <summary>Usage without decoration</summary>
