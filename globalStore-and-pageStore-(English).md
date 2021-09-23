@@ -1,5 +1,3 @@
-
-
 ScopedStore has two major containers for managing state, which are globalStore and pageStore.
 <br />
 The two state management containers have a lot in common in terms of concepts and ways of use.
@@ -12,8 +10,10 @@ Except for these differences, the support attributes are listed once because the
 
 
 ```
-@GlobalStore and @PageStore are decorators for easy state management in TypeScripts without directly dealing with globalStore and pageStore containers.
-Source code written using @GlobalStore and @PageStore is converted into JavaScript code using globalStore and pageStore containers after build.
+@GlobalStore and @PageStore are decorators for easy state management in TypeScripts 
+without directly dealing with globalStore and pageStore containers.
+Source code written using @GlobalStore and @PageStore is converted into 
+JavaScript code using globalStore and pageStore containers after build.
 ```
 
 
@@ -29,11 +29,13 @@ Source code written using @GlobalStore and @PageStore is converted into JavaScri
 
 -Default: `both`
 
--Description: *상태의 흐름 방향을 설정. 기본적으로 속성들은 상태를 서로 송신과 수신을 하지만 필요에 따라 송신만 하거나 수신만하도록 할 수 있음*
+-Description: *Sets the direction in which the state flows; by default, properties exchange states with each other, but only transmit or receive as needed.*
 
 <details>
 <summary>Usage without a decorator</summary>
 <p>
+
+An example of receiving only.
 
 `pageStore option`
 ```js
@@ -62,7 +64,7 @@ Source code written using @GlobalStore and @PageStore is converted into JavaScri
     },
   }
 ```
-이 경우, myData값을 변경해도 다른 컴퍼넌트로 변경 사항이 전파되지 않는다. 하지만, 다른 컴포넌트에서의 변경 사항은 수신한다.
+In this case, changes to myData values do not spread to other components, however changes happened in other components are received.
 
 </p>
 </details>  
@@ -72,7 +74,7 @@ Source code written using @GlobalStore and @PageStore is converted into JavaScri
 <summary>Usage with a decorator</summary>
 <p>
 
-외부에서 변경된 상태 수신만 하는 예.
+An example of receiving only.
 
 `@GlobalStore decorator`
 ```ts
@@ -86,7 +88,7 @@ private myData = 'this is my data'
 private myData = 'this is my data'
 ```
 
-이 경우, myData값을 변경해도 다른 컴퍼넌트로 변경 사항이 전파되지 않는다. 하지만, 다른 컴포넌트에서의 변경 사항은 수신한다.
+In this case, changes to myData values do not spread to other components, however changes happened in other components are received.
 
 </p>
 </details> 
@@ -100,15 +102,15 @@ private myData = 'this is my data'
 
 -Default: `null`
 
--Description: *스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 속성 명을 명시적으로 지정 할 수 있다.*
+-Description: *Specify a store name; it is not necessary to set `path` by default because the name of a property becomes its store name, but in some cases, a specific property name may already be used by another. this option allows you to explicitly specify the name of a store property.*
 
 <details>
 <summary>Usage without a decorator</summary>
 <p>
-ComponentA와 ComponentB가 있고 myData 속성을 공유한다고 가정해보자.
-공교롭게도 ComponentB에서는 myData라는 속성을 이미 다른 용도로 사용하고 있어서 myData라는 이름을 사용할 수 없는 경우가 생긴다면 path옵션을 이용해 이 상황을 해결할 수 있다.
+Suppose that there are ComponentA and ComponentB and they share a myData property.
+Coincidentally, Component B already uses the property named myData for other purposes, so if the name myData is not available, you can use the path option to resolve this situation.
 
-`pageStore 사용예`
+`pageStore container`
 ```js
 var ComponentA = new Vue({
   data: () => ({
@@ -133,7 +135,7 @@ var ComponentB = new Vue({
 
 ```
 
-`globalStore 사용예`
+`globalStore container`
 ```js
 var ComponentA = new Vue({
   data: () => ({
@@ -158,7 +160,7 @@ var ComponentB = new Vue({
 
 ```
 
-ComponentB에서 myAnotherData의 path를 myData로 지정해서 ComponentA의 myData와 데이터를 공유하는 예다
+This is an example of sharing data with myData of ComponentA by specifying `path` of myAnotherData as myData in ComponentB.
 
 </p>
 </details>  
@@ -168,7 +170,7 @@ ComponentB에서 myAnotherData의 path를 myData로 지정해서 ComponentA의 m
 <summary>Usage with a decorator</summary>
 <p>
 
-`@GlobalStore decorator 사용예`
+`@GlobalStore decorator`
 ```ts
 
 @Component
@@ -193,7 +195,7 @@ class ComponentB extends Vue {
 
 ```
 
-`@PageStore decorator 사용예`
+`@PageStore decorator`
 ```ts
 
 @Component
@@ -236,7 +238,7 @@ class ComponentB extends Vue {
 <summary>Usage without a decorator</summary>
 <p>
 
-`pageStore option`
+`pageStore container`
 ```js
   data: function () {
     return {
@@ -256,7 +258,7 @@ class ComponentB extends Vue {
   }
 ```
 
-`globalStore option`
+`globalStore container`
 ```js
   data: function () {
     return {
@@ -339,13 +341,13 @@ myData.someDeep.nestedData2 = 'change nested data2'
 
 -Default: `false`
 
--Description: *watch의 immediate 옵션.*
+-Description: *the immediate option of watch*
 
 <details>
 <summary>Usage without a decorator</summary>
 <p>
 
-`pageStore option`
+`pageStore container`
 ```js
   data: function () {
     return {
@@ -359,7 +361,7 @@ myData.someDeep.nestedData2 = 'change nested data2'
   }
 ```
 
-`globalStore option`
+`globalStore container`
 ```js
   data: function () {
     return {
@@ -412,7 +414,7 @@ private myData = 'this is my data'
 <summary>Usage without a decorator</summary>
 <p>
 
-`pageStore option`
+`pageStore container`
 ```js
   pageStore:{
     isPage:true
@@ -457,7 +459,7 @@ private myData = 'this is my data'
 <summary>Usage without a decorator</summary>
 <p>
 
-`pageStore option`
+`pageStore container`
 ```js
   data: function () {
     return {
@@ -478,7 +480,7 @@ private myData = 'this is my data'
   }
 ```
 
-`globalStore option`
+`globalStore container`
 ```js
   data: function () {
     return {
@@ -742,4 +744,3 @@ private myData = 'this is my data'
 
 </p>
 </details>  
-
