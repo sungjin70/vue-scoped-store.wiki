@@ -1,13 +1,18 @@
 globalStore와 pageStore의 ScopedStore가 제공하는 주요 상태관리 컨테이너이다.
 <br />
-두 상태관리 컨테이너는 개념이나 사용 방법에 있어서 공통점이 많고 두 옵션 사이의 개념적인 차이는 상태가 유지되는 기간뿐이다.
+두 상태관리 컨테이너는 개념이나 사용 방법에 있어서 공통점이 많고 두 컨테이너 사이의 개념적인 차이는 상태가 유지되는 기간뿐이다.
 <br />
 globalStore에 의해 관리되는 상태는 어플리케이션이 종료될때까지 보존되는 반면 pageStore에 의해 관리되는 상태는 페이지 이동을 하면 사라진다.
 <br />
 이 차이를 제외하면 globalStore와 pageStore에서 사용할 수 있는 옵션이 같기 때문에 지원 속성들을 같이 나열하였다.
 
->@GlobalStore와 @PageStore는 globalStore와 pageStore 컨테이너를 직접 다루지않고 타입스크립트에서 간편하기 상테관리를 하기위한 데코레이터 들이다. 
->@GlobalStore와 @PageStore로 작성한 코드는 빌드 후에 globalStore와 pageStore 컨테이너를 이용하는 자바스크립트로 전환된다.
+>@GlobalStore와 @PageStore는 globalStore와 pageStore 컨테이너를 직접 다루지않고 타입스크립트에서 간편하게 상태관리를 하기위한 데코레이터들이다. 
+>@GlobalStore와 @PageStore로 작성한 코드는 빌드 후에 globalStore와 pageStore 컨테이너를 이용하는 자바스크립트로 변환된다.
+
+
+>[API데모](https://github.com/sungjin70/vue-scoped-store-demo)는 ScopedStore의 전반적인 기능들을 보여준다. 
+>여기서 설명하는 옵션들 또한 API데모의 소스에서 확인 할 수 있다.
+
 
 
 ### direction
@@ -16,7 +21,7 @@ globalStore에 의해 관리되는 상태는 어플리케이션이 종료될때�
 
 -Default: `both`
 
--Description: *상태의 흐름을 설정. 기본적으로 속성들은 상태를 서로 송신과 수신을 하지만 필요에 따라 송신만 하거나 수신만하도록 할 수 있음*
+-Description: *상태의 흐름 방향을 설정. 기본적으로 속성들은 상태를 서로 송신과 수신을 하지만 필요에 따라 송신만 하거나 수신만하도록 할 수 있음*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -59,7 +64,7 @@ globalStore에 의해 관리되는 상태는 어플리케이션이 종료될때�
 <summary>Usage with a decorator</summary>
 <p>
 
-외부에서 변경된 상태 수신만 하도록 하는 예.
+외부에서 변경된 상태 수신만 하는 예.
 
 `@GlobalStore decorator`
 ```ts
@@ -729,4 +734,3 @@ private myData = 'this is my data'
 
 </p>
 </details>  
-
