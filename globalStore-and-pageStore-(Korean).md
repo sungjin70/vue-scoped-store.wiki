@@ -189,7 +189,6 @@ class ComponentB extends Vue {
 
 }
 
-
 ```
 
 `@PageStore decorator 사용예`
@@ -215,6 +214,7 @@ class ComponentB extends Vue {
 }
 
 ```
+ComponentB에서 myAnotherData의 path를 myData로 지정해서 ComponentA의 myData와 데이터를 공유하는 예다
 
 </p>
 </details>  
