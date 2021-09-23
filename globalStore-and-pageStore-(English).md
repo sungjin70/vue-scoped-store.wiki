@@ -192,6 +192,7 @@ class ComponentB extends Vue {
 
 }
 
+This is an example of sharing data with myData of ComponentA by specifying `path` of myAnotherData as myData in ComponentB.
 
 ```
 
