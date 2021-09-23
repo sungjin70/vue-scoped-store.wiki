@@ -10,8 +10,9 @@ globalStore에 의해 관리되는 상태는 어플리케이션이 종료될때�
 
 ```
 @GlobalStore와 @PageStore는 globalStore와 pageStore 컨테이너를 직접 다루지않고 
-타입스크립트에서 간편하게 상태관리를 하기위한 데코레이터들이다. @GlobalStore와 @PageStore로 작성한 코드는 
-빌드 후에 globalStore와 pageStore 컨테이너를 이용하는 자바스크립트로 변환된다.
+타입스크립트에서 간편하게 상태관리를 하기위한 데코레이터들이다. 
+@GlobalStore와 @PageStore로 작성한 코드는 빌드 후에 
+globalStore와 pageStore 컨테이너를 이용하는 자바스크립트로 변환된다.
 ```
 
 
@@ -19,6 +20,7 @@ globalStore에 의해 관리되는 상태는 어플리케이션이 종료될때�
 >여기서 설명하는 옵션들 또한 API데모의 소스에서 확인 할 수 있다.
 
 
+<br />
 
 ### direction
 
@@ -739,4 +741,3 @@ private myData = 'this is my data'
 
 </p>
 </details>  
-
