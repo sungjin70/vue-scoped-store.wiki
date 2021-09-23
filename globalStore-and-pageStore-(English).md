@@ -1,0 +1,745 @@
+
+
+ScopedStore has two major containers for managing state, which are globalStore and pageStore.
+<br />
+The two state management containers have a lot in common in terms of concepts and ways of use.
+<br />
+The conceptual difference between two is the period during which the state is maintained.
+<br />
+The state managed by globalStore is retained until the application is terminated, while the state managed by pageStore disappears when a page is moved to another.
+<br />
+Except for these differences, the support attributes are listed once because the options available on the global store and the pagestore are the same.
+
+
+```
+@GlobalStore and @PageStore are decorators for easy state management in TypeScripts without directly dealing with globalStore and pageStore containers.
+Source code written using @GlobalStore and @PageStore is converted into JavaScript code using globalStore and pageStore containers after build.
+```
+
+
+>[API demo](https://github.com/sungjin70/vue-scoped-store-demo) introduces the overall functions of the ScopedStore.
+>Options described herein can also be found in the source of [the API demo](https://github.com/sungjin70/vue-scoped-store-demo).
+
+
+<br />
+
+### direction
+
+-Type: `'read' | 'write' | 'both'`
+
+-Default: `both`
+
+-Description: *상태의 흐름 방향을 설정. 기본적으로 속성들은 상태를 서로 송신과 수신을 하지만 필요에 따라 송신만 하거나 수신만하도록 할 수 있음*
+
+<details>
+<summary>Usage without a decorator</summary>
+<p>
+
+`pageStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  pageStore:{
+    myData:{
+      direction:'read', 
+    },
+  }
+```
+
+`globalStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  globalStore:{
+    myData:{
+      direction:'read', 
+    },
+  }
+```
+이 경우, myData값을 변경해도 다른 컴퍼넌트로 변경 사항이 전파되지 않는다. 하지만, 다른 컴포넌트에서의 변경 사항은 수신한다.
+
+</p>
+</details>  
+
+
+<details>
+<summary>Usage with a decorator</summary>
+<p>
+
+외부에서 변경된 상태 수신만 하는 예.
+
+`@GlobalStore decorator`
+```ts
+@GlobalStore({direction:'read'})
+private myData = 'this is my data'
+```
+
+`@PageStore decorator`
+```ts
+@PageStore({direction:'read'})
+private myData = 'this is my data'
+```
+
+이 경우, myData값을 변경해도 다른 컴퍼넌트로 변경 사항이 전파되지 않는다. 하지만, 다른 컴포넌트에서의 변경 사항은 수신한다.
+
+</p>
+</details> 
+
+
+<br />
+
+### path
+
+-Type: `string`
+
+-Default: `null`
+
+-Description: *스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 속성 명을 명시적으로 지정 할 수 있다.*
+
+<details>
+<summary>Usage without a decorator</summary>
+<p>
+ComponentA와 ComponentB가 있고 myData 속성을 공유한다고 가정해보자.
+공교롭게도 ComponentB에서는 myData라는 속성을 이미 다른 용도로 사용하고 있어서 myData라는 이름을 사용할 수 없는 경우가 생긴다면 path옵션을 이용해 이 상황을 해결할 수 있다.
+
+`pageStore 사용예`
+```js
+var ComponentA = new Vue({
+  data: () => ({
+    myData:"this is myData"
+  }),
+  pageStore:{
+    myData:{}
+  }
+})
+
+...
+
+var ComponentB = new Vue({
+  data: () => ({
+    myData:"this data is being used in another way",
+    myAnotherData:""
+  }),
+  pageStore:{
+    myAnotherData:{path:'myData'}
+  }
+})
+
+```
+
+`globalStore 사용예`
+```js
+var ComponentA = new Vue({
+  data: () => ({
+    myData:"this is myData"
+  }),
+  globalStore:{
+    myData:{}
+  }
+})
+
+...
+
+var ComponentB = new Vue({
+  data: () => ({
+    myData:"this data is being used in another way",
+    myAnotherData:""
+  }),
+  globalStore:{
+    myAnotherData:{path:'myData'}
+  }
+})
+
+```
+
+ComponentB에서 myAnotherData의 path를 myData로 지정해서 ComponentA의 myData와 데이터를 공유하는 예다
+
+</p>
+</details>  
+
+
+<details>
+<summary>Usage with a decorator</summary>
+<p>
+
+`@GlobalStore decorator 사용예`
+```ts
+
+@Component
+class ComponentA extends Vue {
+    @GlobalStore()
+    private myData:"this is myData"
+
+}
+
+...
+
+@Component
+class ComponentB extends Vue {
+
+    private myData:"this data is being used in another way"
+	
+    @GlobalStore({path:'myData'})
+    private myAnotherData:""
+
+}
+
+
+```
+
+`@PageStore decorator 사용예`
+```ts
+
+@Component
+class ComponentA extends Vue {
+    @PageStore()
+    private myData:"this is myData"
+
+}
+
+...
+
+@Component
+class ComponentB extends Vue {
+
+    private myData:"this data is being used in another way"
+	
+    @PageStore({path:'myData'})
+    private myAnotherData:""
+
+}
+
+```
+
+</p>
+</details>  
+
+
+
+<br />
+
+### deep
+
+-Type: `boolean`
+
+-Default: `false`
+
+-Description: *대상 속성 안에 중첩된 속성의 변화를 감시할지 여부. 내부적으로 ScopedStore는 속성값 변화를 감지하기 위해 Vue의 watch 옵션을 이용한다. deep은 watch의 인자로 사용되므로 더 자세한 내용을 알기 원한다면 본 문헌을 참고하기 바란다. [Vue에서 중첩 데이터를 감시하는 법](https://ui.toast.com/weekly-pick/ko_20190307)*
+
+<details>
+<summary>Usage without a decorator</summary>
+<p>
+
+`pageStore option`
+```js
+  data: function () {
+    return {
+      myData:{
+	    data1:'some data',
+		someDeep: {
+		  nestedData1:'nested data1',
+		  nestedData2:'nested data2'
+		}
+	  }
+    }
+  },
+  pageStore:{
+    myData:{
+      deep:true, 
+    },
+  }
+```
+
+`globalStore option`
+```js
+  data: function () {
+    return {
+      myData:{
+	    data1:'some data',
+		someDeep: {
+		  nestedData1:'nested data1',
+		  nestedData2:'nested data2'
+		}
+	  }
+    }
+  },
+  globalStore:{
+    myData:{
+      deep:true, 
+    },
+  }
+```
+
+이 코드에서 myData안의 내부 속성값이 변경될 경우 기본적으로 ScopedStore는 감지하지 못한다.
+```
+myData.data1 = 'change some'
+myData.someDeep.nestedData1 = 'change nested data1'
+myData.someDeep.nestedData2 = 'change nested data2'
+```
+이런 경우 deep을 true로 설정하면 ScopedStore가 오브젝트의 내부 변화도 감지하여 상태 공유가 이루어진다.
+[to-do 데모](https://github.com/sungjin70/scoped-store-todo-demo-wod)의 ToDoFilter.vue에서 deep 옵션을 사용하므로 참고하기 바란다.
+
+</p>
+</details>  
+
+
+<details>
+<summary>Usage with a decorator</summary>
+<p>
+
+`@GlobalStore decorator`
+```ts
+@GlobalStore({deep:true})
+private myData = {
+	    data1:'some data',
+		someDeep: {
+		  nestedData1:'nested data1',
+		  nestedData2:'nested data2'
+		}
+	  }
+	  
+```
+
+`@PageStore decorator`
+```ts
+@PageStore({deep:true})
+private myData = {
+	    data1:'some data',
+		someDeep: {
+		  nestedData1:'nested data1',
+		  nestedData2:'nested data2'
+		}
+	  }
+	  
+```
+이 코드에서 myData안의 내부 속성값이 변경될 경우 기본적으로 ScopedStore는 감지하지 못한다.
+```
+myData.data1 = 'change some'
+myData.someDeep.nestedData1 = 'change nested data1'
+myData.someDeep.nestedData2 = 'change nested data2'
+```
+이런 경우 deep을 true로 설정하면 ScopedStore가 오브젝트의 내부 변화도 감지하여 상태 공유가 이루어진다.
+[to-do 데모](https://github.com/sungjin70/scoped-store-todo-demo)의 ToDoFilter.vue에서 deep 옵션을 사용하므로 참고하기 바란다.
+
+</p>
+</details>  
+
+
+<br />
+
+### immediate
+
+-Type: `boolean`
+
+-Default: `false`
+
+-Description: *watch의 immediate 옵션.*
+
+<details>
+<summary>Usage without a decorator</summary>
+<p>
+
+`pageStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  pageStore:{
+    myData:{
+      immediate:true, 
+    },
+  }
+```
+
+`globalStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  globalStore:{
+    myData:{
+      immediate:true
+    },
+  }
+```
+
+</p>
+</details>  
+
+
+<details>
+<summary>Usage with a decorator</summary>
+<p>
+
+`@GlobalStore decorator`
+```ts
+@GlobalStore({immediate:true})
+private myData = 'this is my data'
+	  
+```
+
+`@PageStore decorator`
+```ts
+@PageStore({immediate:true})
+private myData = 'this is my data'
+	  
+```
+
+</p>
+</details>  
+
+<br />
+
+### isPage
+
+-Type: `boolean`
+
+-Default: `false`
+
+-Description: *컴포넌트가 페이지 임을 알림. pageStore 전용 옵션. isPage가 지정되면 pageStore로 관리되는 속성들은 해당 컴포넌트가 destory될 때 같이 소멸됨*
+
+<details>
+<summary>Usage without a decorator</summary>
+<p>
+
+`pageStore option`
+```js
+  pageStore:{
+    isPage:true
+	...
+  }
+```
+
+</p>
+</details>  
+
+
+<details>
+<summary>Usage with a decorator</summary>
+<p>
+
+
+`@PageStore decorator`
+```ts
+  @AsPage()
+  private isPage = true
+	  
+```
+
+</p>
+</details>  
+
+
+
+<br />
+
+### onBeforeSend
+
+-Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
+
+-Function Parameter: `val:변경된 데이터, oldVal: 변경 전 값, options: proceed의 값을 false로 설정하면 변경 값 전달을 하지 안음`
+
+-Default: `undefined`
+
+-Description: *공유할 데이터를 전달하기 직전에 호출되는 콜백함수. 변경이 발생한 속성이 포함된 컴포넌트의 콜백이 호출된다.*
+
+<details>
+<summary>Usage without a decorator</summary>
+<p>
+
+`pageStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  pageStore:{
+    myData:{
+	  //myData 값이 변경될 때마다 콜백이 호출됨
+      onBeforeSend: function(val, oldVal, options) {
+	    if (someCondition) {
+	    //만약 이 코드가 실행되면 myData의 변경을 공유하지 않는다.
+	      options.proceed = false;
+	    }
+        console.log('onBeforeSend for myData', val, oldVal, options);
+      }
+    },
+  }
+```
+
+`globalStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  globalStore:{
+    myData:{
+	  //myData 값이 변경될 때마다 콜백이 호출됨
+      onBeforeSend: function(val, oldVal, options) {
+	    if (someCondition) {
+	    //만약 이 코드가 실행되면 myData의 변경을 공유하지 않는다.
+	      options.proceed = false;
+	    }
+        console.log('onBeforeSend for myData', val, oldVal, options);
+      }
+    },
+  }
+```
+
+</p>
+</details>  
+
+
+<details>
+<summary>Usage with a decorator</summary>
+<p>
+
+`@PageStore decorator`
+```ts
+  @PageStore()
+  private myData = 'my data'
+  
+  //myData 값이 변경될 때마다 콜백이 호출됨
+  @PageStoreBeforeSend('myData')
+  onBeforeSendMyData(val:any, oldVal:any, options:{proceed:boolean}) {
+	if (someCondition) {
+	  //만약 이 코드가 실행되면 myData의 변경을 공유하지 않는다.
+	  options.proceed = false;
+	}
+    console.log('onBeforeSendMyData called', val, oldVal, options);
+  }
+	  
+```
+
+
+`@GlobalStore decorator`
+```ts
+
+  @GlobalStore()
+  private myData = 'my data'
+  
+  //myData 값이 변경될 때마다 콜백이 호출됨
+  @GlobalStoreBeforeSend('myData')
+  onBeforeSendMyData(val:any, oldVal:any, options:{proceed:boolean}) {
+	if (someCondition) {
+	  //만약 이 코드가 실행되면 myData의 변경을 공유하지 않는다.
+	  options.proceed = false;
+	}
+    console.log('onBeforeSendMyData called', val, oldVal, options);
+  }
+
+```
+
+</p>
+</details>  
+
+
+
+<br />
+
+### onBeforeReceive
+
+-Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
+
+-Function Parameter: `val:새 데이터, oldVal: 현재 값, options: proceed의 값을 false로 설정하면 변경 값 수신하지 안음`
+
+-Default: `undefined`
+
+-Description: *다른 컴포넌트에서 발생한 변경을 수신 측 속성에 설정하기 직전에 호출되는 콜백함수. 변경을 수신하는 속성이 포함된 컴포넌트의 콜백이 호출된다.*
+
+<details>
+<summary>Usage without a decorator</summary>
+<p>
+
+`pageStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  pageStore:{
+    myData:{
+	  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+      onBeforeReceive: function(val, oldVal, options) {
+	    if (someCondition) {
+	      //만약 이 코드가 실행되면 myData가 변경 내용을 수신하지 안는다.
+	      options.proceed = false;
+	    }
+        console.log('onBeforeReceive for myData', val, oldVal, options);
+      }
+    },
+  }
+```
+
+`globalStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  globalStore:{
+    myData:{
+	  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+      onBeforeReceive: function(val, oldVal, options) {
+	    if (someCondition) {
+	    //만약 이 코드가 실행되면 myData가 변경 내용을 수신하지 안는다.
+	      options.proceed = false;
+	    }
+        console.log('onBeforeReceive for myData', val, oldVal, options);
+      }
+    },
+  }
+```
+
+</p>
+</details>  
+
+
+<details>
+<summary>Usage with a decorator</summary>
+<p>
+
+`@PageStore decorator`
+```ts
+  @PageStore()
+  private myData = 'my data'
+  
+  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+  @PageStoreBeforeReceive('myData')
+  onBeforeReceiveMyData(val:any, oldVal:any, options:{proceed:boolean}) {
+	if (someCondition) {
+	  //만약 이 코드가 실행되면 myData가 변경 내용을 수신하지 안는다.
+	  options.proceed = false;
+	}
+    console.log('onBeforeReceiveMyData called', val, oldVal, options);
+  }
+	  
+```
+
+
+`@GlobalStore decorator`
+```ts
+
+  @GlobalStore()
+  private myData = 'my data'
+  
+  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+  @GlobalStoreBeforeReceive('myData')
+  onBeforeReceiveMyData(val:any, oldVal:any, options:{proceed:boolean}) {
+	if (someCondition) {
+	  //만약 이 코드가 실행되면 myData가 변경 내용을 수신하지 안는다.
+	  options.proceed = false;
+	}
+    console.log('onBeforeReceiveMyData called', val, oldVal, options);
+  }
+
+```
+
+</p>
+</details>  
+
+
+<br />
+
+### onReceived
+
+-Type: `function(val:any)`
+
+-Function Parameter: `val:변경된 데이터`
+
+-Default: `undefined`
+
+-Description: *다른 컴포넌트에서 발생한 변경을 수신 측 속성에 설정한 직후에 호출되는 콜백함수. 변경을 수신하는 속성이 포함된 컴포넌트의 콜백이 호출된다. 만약 onBeforeReceive 콜백에서 options.proceed를 false로 설정했다면 이 콜백은 호출되지 안는다*
+
+<details>
+<summary>Usage without a decorator</summary>
+<p>
+
+`pageStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  pageStore:{
+    myData:{
+	  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+      onReceived: function(val) {
+        console.log('onReceived for myData', val);
+      }
+    },
+  }
+```
+
+`globalStore option`
+```js
+  data: function () {
+    return {
+      myData:'this is my data'
+    }
+  },
+  globalStore:{
+    myData:{
+	  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+      onReceived: function(val) {
+        console.log('onReceived for myData', val);
+      }
+    },
+  }
+```
+
+</p>
+</details>  
+
+
+<details>
+<summary>Usage with a decorator</summary>
+<p>
+
+`@PageStore decorator`
+```ts
+  @PageStore()
+  private myData = 'my data'
+  
+  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+  @PageStoreReceived('myData')
+  onReceivedMyData(val:any) {
+    console.log('onReceivedMyData called', val);
+  }
+	  
+```
+
+
+`@GlobalStore decorator`
+```ts
+
+  @GlobalStore()
+  private myData = 'my data'
+  
+  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+  @PageStoreReceived('myData')
+  onReceivedMyData(val:any) {
+    console.log('onReceivedMyData called', val);
+  }
+
+```
+
+</p>
+</details>  
+
