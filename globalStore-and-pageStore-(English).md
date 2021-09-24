@@ -2,11 +2,11 @@ ScopedStore has two major containers for managing state, which are globalStore a
 <br />
 The two state management containers have a lot in common in terms of concepts and ways of use.
 <br />
-The conceptual difference between two is the period during which the state is maintained.
+The conceptual difference between the two is the period during which the state is maintained.
 <br />
-The state managed by globalStore is retained until the application is terminated, while the state managed by pageStore disappears when a page is moved to another.
+The state managed by the globalStore is retained until the application is terminated, while the state managed by pageStore disappears when a page is moved to another page.
 <br />
-Except for these differences, the support attributes are listed once because the options available on the global store and the pagestore are the same.
+Except for these differences, the support properties are listed once because the options available on the globalStore and the pageStore are the same.
 
 
 ```
@@ -64,7 +64,7 @@ An example of receiving only.
     },
   }
 ```
-In this case, changes to myData values do not spread to other components, however changes happened in other components are received.
+In this case, changes to myData values do not spread to other components, however changes that happen in other components are received.
 
 </p>
 </details>  
@@ -88,7 +88,7 @@ private myData = 'this is my data'
 private myData = 'this is my data'
 ```
 
-In this case, changes to myData values do not spread to other components, however changes happened in other components are received.
+In this case, changes to myData values do not spread to other components, however changes that happen in other components are received.
 
 </p>
 </details> 
@@ -107,8 +107,8 @@ In this case, changes to myData values do not spread to other components, howeve
 <details>
 <summary>Usage without a decorator</summary>
 <p>
-Suppose that there are ComponentA and ComponentB and they share a myData property.
-Coincidentally, Component B already uses the property named myData for other purposes, so if the name myData is not available, you can use the path option to resolve this situation.
+Suppose that there is ComponentA and ComponentB and they share a myData property.
+Coincidentally, ComponentB already uses the property named myData for other purposes, so if the name myData is not available, you can use the path option to resolve this scenario.
 
 `pageStore container`
 ```js
