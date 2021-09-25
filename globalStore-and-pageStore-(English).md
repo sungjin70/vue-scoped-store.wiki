@@ -604,8 +604,8 @@ private myData = 'this is my data'
 	  //This callback is called whenever the myData property of another component changes
       onBeforeReceive: function(val, oldVal, options) {
 	    if (someCondition) {
-		  //If this code is executed, the change will not be received.
-	      options.proceed = false;
+			//If this code is executed, the change will not be received.
+			options.proceed = false;
 	    }
         console.log('onBeforeReceive for myData', val, oldVal, options);
       }
@@ -625,8 +625,8 @@ private myData = 'this is my data'
 	  //This callback is called whenever the myData property of another component changes
       onBeforeReceive: function(val, oldVal, options) {
 	    if (someCondition) {
-	      //If this code is executed, the change will not be received.
-	      options.proceed = false;
+			//If this code is executed, the change will not be received.
+			options.proceed = false;
 	    }
         console.log('onBeforeReceive for myData', val, oldVal, options);
       }
