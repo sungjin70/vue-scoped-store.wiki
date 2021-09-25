@@ -707,7 +707,7 @@ private myData = 'this is my data'
   },
   pageStore:{
     myData:{
-	  //This callback is called whenever the myData property of another component changes
+      //This callback is called whenever the myData property of another component changes
       onReceived: function(val) {
         console.log('onReceived for myData', val);
       }
@@ -724,7 +724,7 @@ private myData = 'this is my data'
   },
   globalStore:{
     myData:{
-	  //This callback is called whenever the myData property of another component changes
+      //This callback is called whenever the myData property of another component changes
       onReceived: function(val) {
         console.log('onReceived for myData', val);
       }
