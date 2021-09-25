@@ -10,11 +10,10 @@
 * ScopedStore API for command
 
 
+<br />
 
 >This document is still being prepared.
->But for those of you who want to use this library quickly, please consult these demo projects.
-
-#### ScopedStore examples 
+>but for those of you who want to use this library quickly, please consult these demo projects.
 
 * [Basic demo](https://github.com/sungjin70/scoped-store-basic-demo)
 
