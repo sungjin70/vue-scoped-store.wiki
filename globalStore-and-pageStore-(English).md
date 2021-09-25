@@ -472,12 +472,12 @@ private myData = 'this is my data'
 
 -Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
 
--Function Parameter: `**val**:new value, **oldVal**: old value, options: If you set the _**proceed**_ property to false, the change will be not delivered.`
+-Function Parameter: `val:new value, oldVal: old value, options: If you set the proceed property to false, the change will be not delivered.`
 
 -Default: `undefined`
 
 -Description: *OnBeforeSend is a callback function called immediately before delivering data to be shared. *
-*ScopedStore uses [watch](https://vuejs.org/v2/api/#watch) to monitor changes in a property. Accordingly, the time point at which the onBefore Send callback is called may be considered the same as when the [watch](https://vuejs.org/v2/api/#watch) handler is called.*
+*ScopedStore uses [watch](https://vuejs.org/v2/api/#watch) to monitor changes in a property. Accordingly, the time point at which the onBefore Send callback is called may be considered the same as when the [watch](https://vuejs.org/v2/api/#watch)'s handler is called.*
 
 <details>
 <summary>Usage without a decorator</summary>
