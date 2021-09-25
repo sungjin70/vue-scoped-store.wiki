@@ -104,7 +104,7 @@ In this case, changes to myData values do not spread to other components, howeve
 
 -Description: *Specify a store name; it is not necessary to set `path` by default because the name of a property becomes its store name, but in some cases, a specific property name may already be used by another. this option allows you to explicitly specify the name of a store property.*
 
-*Path can be expressed as a narrowed path for object members using a comma (.) as well as a basic attribute name. the narrowed path allows only the value of the specific member inside a object to be sent and received*
+*Path can be expressed as a narrowed path for object members using a comma (.) as well as a basic property name. the narrowed path allows only the value of the specific member inside a object to be sent and received*
 
 ```
 private someObject = {
