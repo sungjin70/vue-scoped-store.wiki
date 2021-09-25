@@ -476,7 +476,7 @@ private myData = 'this is my data'
 
 -Default: `undefined`
 
--Description: *OnBeforeSend is a callback function called immediately before delivering data to be shared. *
+-Description: * OnBeforeSend is a callback function called immediately before delivering data to be shared. *
 
 *ScopedStore uses [watch](https://vuejs.org/v2/api/#watch) to monitor changes in a property. Accordingly, the time point at which the onBefore Send callback is called may be considered the same as when the [watch](https://vuejs.org/v2/api/#watch)'s handler is called.*
 
