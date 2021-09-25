@@ -6,7 +6,7 @@ The conceptual difference between the two is the period during which the state i
 <br />
 The state managed by the globalStore is retained until the application is terminated, while the state managed by pageStore disappears when a page is moved to another page.
 <br />
-Except for these differences, the support properties are listed once because the options available on the globalStore and the pageStore are the same.
+Except for this difference, the support properties are listed once because the options available on the globalStore and the pageStore are the same.
 
 
 ```
@@ -17,7 +17,7 @@ JavaScript code using globalStore and pageStore containers after build.
 ```
 
 
->[API demo](https://github.com/sungjin70/vue-scoped-store-demo) introduces the overall functions of the ScopedStore.
+>[API demo](https://github.com/sungjin70/vue-scoped-store-demo) introduces the overall functionalities of the ScopedStore.
 >Options described herein can also be found in the source of [the API demo](https://github.com/sungjin70/vue-scoped-store-demo).
 
 
@@ -251,7 +251,9 @@ This is an example of sharing data with myData of ComponentA by specifying `path
 
 -Default: `false`
 
--Description: *대상 속성 안에 중첩된 속성의 변화를 감시할지 여부. 내부적으로 ScopedStore는 속성값 변화를 감지하기 위해 Vue의 watch 옵션을 이용한다. deep은 watch의 인자로 사용되므로 더 자세한 내용을 알기 원한다면 본 문헌을 참고하기 바란다. [Vue에서 중첩 데이터를 감시하는 법](https://ui.toast.com/weekly-pick/ko_20190307)*
+-Description: *Set whether to monitor changes in the properties nested within the target property. Internally, ScopedStore uses Vue's watch option to detect changes in property values. deep is used as a parameter in watch, so please refer to this document if you want to know more details.. [How to Watch Deep Data Structures in Vue](https://michaelnthiessen.com/how-to-watch-nested-data-vue/)*
+
+
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -297,14 +299,14 @@ This is an example of sharing data with myData of ComponentA by specifying `path
   }
 ```
 
-이 코드에서 myData안의 내부 속성값이 변경될 경우 기본적으로 ScopedStore는 감지하지 못한다.
+When the internal property value in myData is changed in this code, basically the ScopedStore cannot detect it.
 ```
 myData.data1 = 'change some'
 myData.someDeep.nestedData1 = 'change nested data1'
 myData.someDeep.nestedData2 = 'change nested data2'
 ```
-이런 경우 deep을 true로 설정하면 ScopedStore가 오브젝트의 내부 변화도 감지하여 상태 공유가 이루어진다.
-[to-do 데모](https://github.com/sungjin70/scoped-store-todo-demo-wod)의 ToDoFilter.vue에서 deep 옵션을 사용하므로 참고하기 바란다.
+In this case, if the deep is set to true, ScopedStore detects and shares any changes within the object.
+You can see an example of using deep in ToDoFilter.vue of the [to-do demo](https://github.com/sungjin70/scoped-store-todo-demo-wod).
 
 </p>
 </details>  
@@ -339,14 +341,15 @@ private myData = {
 	  }
 	  
 ```
-이 코드에서 myData안의 내부 속성값이 변경될 경우 기본적으로 ScopedStore는 감지하지 못한다.
+
+When the internal property value in myData is changed in this code, basically the ScopedStore cannot detect it.
 ```
 myData.data1 = 'change some'
 myData.someDeep.nestedData1 = 'change nested data1'
 myData.someDeep.nestedData2 = 'change nested data2'
 ```
-이런 경우 deep을 true로 설정하면 ScopedStore가 오브젝트의 내부 변화도 감지하여 상태 공유가 이루어진다.
-[to-do 데모](https://github.com/sungjin70/scoped-store-todo-demo)의 ToDoFilter.vue에서 deep 옵션을 사용하므로 참고하기 바란다.
+In this case, if the deep is set to true, ScopedStore detects and shares any changes within the object.
+You can see an example of using deep in ToDoFilter.vue of the [to-do demo](https://github.com/sungjin70/scoped-store-todo-demo-wod).
 
 </p>
 </details>  
