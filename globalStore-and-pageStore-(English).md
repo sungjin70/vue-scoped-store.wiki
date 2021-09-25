@@ -104,6 +104,27 @@ In this case, changes to myData values do not spread to other components, howeve
 
 -Description: *Specify a store name; it is not necessary to set `path` by default because the name of a property becomes its store name, but in some cases, a specific property name may already be used by another. this option allows you to explicitly specify the name of a store property.*
 
+*Path can be expressed as a narrowed path for object members using a comma (.) as well as a basic attribute name. the narrowed path allows only the value of the specific member inside a object to be sent and received*
+
+```
+private someObject = {
+  strVal:'',
+  numberVal:0,
+  nestedObj :{
+    nestedStrVal:'',
+    nestedNumberVal:0
+  }
+}
+```
+Say there is an object of this structure, it is possible to set the following path.
+```
+{path:'someObject.strVal'} 
+{path:'someObject.numberVal'} 
+{path:'someObject.nestedObj.nestedStrVal'} 
+{path:'someObject.nestedObj.nestedNumberVal'} 
+```
+
+
 <details>
 <summary>Usage without a decorator</summary>
 <p>
@@ -125,14 +146,13 @@ var ComponentA = new Vue({
 
 var ComponentB = new Vue({
   data: () => ({
-    myData:"this data is being used in another way",
-    myAnotherData:""
+    private myData:"this data is being used for other purposes and is not shared",
+    myAnotherData:"this property will be shared"
   }),
   pageStore:{
     myAnotherData:{path:'myData'}
   }
 })
-
 ```
 
 `globalStore container`
@@ -150,14 +170,13 @@ var ComponentA = new Vue({
 
 var ComponentB = new Vue({
   data: () => ({
-    myData:"this data is being used in another way",
-    myAnotherData:""
+    myData:"this data is being used for other purposes and is not shared",
+    myAnotherData:"this property will be shared"
   }),
   globalStore:{
     myAnotherData:{path:'myData'}
   }
 })
-
 ```
 
 This is an example of sharing data with myData of ComponentA by specifying `path` of myAnotherData as myData in ComponentB.
@@ -176,7 +195,7 @@ This is an example of sharing data with myData of ComponentA by specifying `path
 @Component
 class ComponentA extends Vue {
     @GlobalStore()
-    private myData:"this is myData"
+    private myData="this is myData"
 
 }
 
@@ -184,15 +203,12 @@ class ComponentA extends Vue {
 
 @Component
 class ComponentB extends Vue {
-
-    private myData:"this data is being used in another way"
+    private myData = "this data is being used for other purposes and is not shared"
 	
     @GlobalStore({path:'myData'})
-    private myAnotherData:""
+    private myAnotherData="this property will be shared"
 
 }
-
-This is an example of sharing data with myData of ComponentA by specifying `path` of myAnotherData as myData in ComponentB.
 
 ```
 
@@ -202,7 +218,7 @@ This is an example of sharing data with myData of ComponentA by specifying `path
 @Component
 class ComponentA extends Vue {
     @PageStore()
-    private myData:"this is myData"
+    private myData="this is myData"
 
 }
 
@@ -211,14 +227,16 @@ class ComponentA extends Vue {
 @Component
 class ComponentB extends Vue {
 
-    private myData:"this data is being used in another way"
+    private myData = "this data is being used for other purposes and is not shared"
 	
     @PageStore({path:'myData'})
-    private myAnotherData:""
+    private myAnotherData="this property will be shared"
 
 }
 
 ```
+
+This is an example of sharing data with myData of ComponentA by specifying `path` of myAnotherData as myData in ComponentB.
 
 </p>
 </details>  
