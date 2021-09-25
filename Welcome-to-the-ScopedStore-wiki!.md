@@ -1,5 +1,3 @@
-## Welcome to the ScopedStore wiki!
-
 
 * [globalStore-and-pageStore (English)](https://github.com/sungjin70/vue-scoped-store/wiki/globalStore-and-pageStore-(English))
 
