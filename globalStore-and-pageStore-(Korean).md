@@ -141,8 +141,8 @@ var ComponentA = new Vue({
 
 var ComponentB = new Vue({
   data: () => ({
-    myData:"this data is being used in another way",
-    myAnotherData:""
+    private myData:"this data is being used for other purposes and is not shared",
+    myAnotherData:"this property will be shared"
   }),
   pageStore:{
     myAnotherData:{path:'myData'}
@@ -166,8 +166,8 @@ var ComponentA = new Vue({
 
 var ComponentB = new Vue({
   data: () => ({
-    myData:"this data is being used in another way",
-    myAnotherData:""
+    myData:"this data is being used for other purposes and is not shared",
+    myAnotherData:"this property will be shared"
   }),
   globalStore:{
     myAnotherData:{path:'myData'}
@@ -192,7 +192,7 @@ ComponentB에서 myAnotherData의 path를 myData로 지정해서 ComponentA의 m
 @Component
 class ComponentA extends Vue {
     @GlobalStore()
-    private myData:"this is myData"
+    private myData="this is myData"
 
 }
 
@@ -201,10 +201,10 @@ class ComponentA extends Vue {
 @Component
 class ComponentB extends Vue {
 
-    private myData:"this data is being used in another way and is not shared"
+    private myData = "this data is being used for other purposes and is not shared"
 	
     @GlobalStore({path:'myData'})
-    private myAnotherData:"this data will be shared"
+    private myAnotherData="this property will be shared"
 
 }
 
@@ -216,7 +216,7 @@ class ComponentB extends Vue {
 @Component
 class ComponentA extends Vue {
     @PageStore()
-    private myData:"this is myData"
+    private myData="this is myData"
 
 }
 
@@ -225,10 +225,10 @@ class ComponentA extends Vue {
 @Component
 class ComponentB extends Vue {
 
-    private myData:"this data is being used in another way"
+    private myData = "this data is being used for other purposes and is not shared"
 	
     @PageStore({path:'myData'})
-    private myAnotherData:""
+    private myAnotherData="this property will be shared"
 
 }
 
