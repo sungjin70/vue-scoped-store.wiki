@@ -101,6 +101,25 @@ private myData = 'this is my data'
 
 -Description: *스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 속성 명을 명시적으로 지정 할 수 있다.*
 
+*path는 오브젝트 멤버에 대한 세부경로(a narrowed path)로 표현 할 수도 있다. 세부경로를 사용하면 오브젝트 안의 특정 멤버의 값만 송신/수신 인 가능하다*
+```
+private someObject = {
+  strVal:'',
+  numberVal:0,
+  nestedObj :{
+    nestedStrVal:'',
+    nestedNumberVal:0
+  }
+}
+```
+이런 구조의 오브젝트가 있다면 다음과 같은 path를 설정하는 것이 가능하다.
+```
+{path:'someObject.strVal'} 
+{path:'someObject.numberVal'} 
+{path:'someObject.nestedObj.nestedStrVal'} 
+{path:'someObject.nestedObj.nestedNumberVal'} 
+```
+
 <details>
 <summary>Usage without a decorator</summary>
 <p>
