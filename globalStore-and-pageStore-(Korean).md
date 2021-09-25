@@ -1,3 +1,4 @@
+
 globalStore와 pageStore의 ScopedStore가 제공하는 주요 상태관리 컨테이너이다.
 <br />
 두 상태관리 컨테이너는 개념이나 사용 방법에 있어서 공통점이 많고 두 컨테이너 사이의 개념적인 차이는 상태가 유지되는 기간뿐이다.
@@ -357,7 +358,7 @@ myData.someDeep.nestedData2 = 'change nested data2'
 
 -Default: `false`
 
--Description: *watch의 immediate 옵션.*
+-Description: *[watch](https://kr.vuejs.org/v2/api/index.html#watch)의 immediate 옵션.*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -424,7 +425,7 @@ private myData = 'this is my data'
 
 -Default: `false`
 
--Description: *컴포넌트가 페이지 임을 알림. pageStore 전용 옵션. isPage가 지정되면 pageStore로 관리되는 속성들은 해당 컴포넌트가 destory될 때 같이 소멸됨*
+-Description: *컴포넌트가 페이지 인지 설정. pageStore 전용 옵션. isPage가 true면 pageStore로 관리되는 속성들은 해당 컴포넌트가 destory될 때 같이 소멸됨*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -469,7 +470,8 @@ private myData = 'this is my data'
 
 -Default: `undefined`
 
--Description: *공유할 데이터를 전달하기 직전에 호출되는 콜백함수. 변경이 발생한 속성이 포함된 컴포넌트의 콜백이 호출된다.*
+-Description: *공유할 데이터를 전달하기 직전에 호출되는 콜백함수.*
+*ScopedStore는 속성 값은 변화를 감시하기 위해 [watch](https://kr.vuejs.org/v2/api/index.html#watch)를 이용한다. 따라서, onBeforeSend 콜백이 호출되는 시점을 watch의 handler가 호출되는 때와 동일하게 생각하면 된다.*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -576,7 +578,7 @@ private myData = 'this is my data'
 
 -Default: `undefined`
 
--Description: *다른 컴포넌트에서 발생한 변경을 수신 측 속성에 설정하기 직전에 호출되는 콜백함수. 변경을 수신하는 속성이 포함된 컴포넌트의 콜백이 호출된다.*
+-Description: *다른 컴포넌트에서 발생한 변경이 수신 측 속성에 설정되기 직전에 호출되는 콜백함수.*
 
 <details>
 <summary>Usage without a decorator</summary>
