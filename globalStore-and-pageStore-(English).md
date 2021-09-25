@@ -472,7 +472,7 @@ private myData = 'this is my data'
 
 -Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
 
--Function Parameter: `val:new value, oldVal: old value, options: If you set the proceed property to false, the change will be not delivered.`
+-Function Parameter: `val:new value, oldVal: old value, options: If you set the proceed property to false, the change will not be delivered.`
 
 -Default: `undefined`
 
@@ -581,11 +581,12 @@ private myData = 'this is my data'
 
 -Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
 
--Function Parameter: `val:새 데이터, oldVal: 현재 값, options: proceed의 값을 false로 설정하면 변경 값 수신하지 안음`
+-Function Parameter: `val:new value, oldVal: old value, options: If you set the proceed property to false, the change will not be received.`
 
 -Default: `undefined`
 
--Description: *다른 컴포넌트에서 발생한 변경을 수신 측 속성에 설정하기 직전에 호출되는 콜백함수. 변경을 수신하는 속성이 포함된 컴포넌트의 콜백이 호출된다.*
+-Description: _onBeforeReceive is a callback function called immediately before receiving data from another._
+
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -600,10 +601,10 @@ private myData = 'this is my data'
   },
   pageStore:{
     myData:{
-	  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+	  //This callback is called whenever the myData property of another component changes
       onBeforeReceive: function(val, oldVal, options) {
 	    if (someCondition) {
-	      //만약 이 코드가 실행되면 myData가 변경 내용을 수신하지 안는다.
+		  //If this code is executed, the change will not be received.
 	      options.proceed = false;
 	    }
         console.log('onBeforeReceive for myData', val, oldVal, options);
@@ -621,10 +622,10 @@ private myData = 'this is my data'
   },
   globalStore:{
     myData:{
-	  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+	  //This callback is called whenever the myData property of another component changes
       onBeforeReceive: function(val, oldVal, options) {
 	    if (someCondition) {
-	    //만약 이 코드가 실행되면 myData가 변경 내용을 수신하지 안는다.
+	      //If this code is executed, the change will not be received.
 	      options.proceed = false;
 	    }
         console.log('onBeforeReceive for myData', val, oldVal, options);
@@ -646,11 +647,11 @@ private myData = 'this is my data'
   @PageStore()
   private myData = 'my data'
   
-  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+  //This callback is called whenever the myData property of another component changes
   @PageStoreBeforeReceive('myData')
   onBeforeReceiveMyData(val:any, oldVal:any, options:{proceed:boolean}) {
 	if (someCondition) {
-	  //만약 이 코드가 실행되면 myData가 변경 내용을 수신하지 안는다.
+	  //If this code is executed, the change will not be received.
 	  options.proceed = false;
 	}
     console.log('onBeforeReceiveMyData called', val, oldVal, options);
@@ -665,11 +666,11 @@ private myData = 'this is my data'
   @GlobalStore()
   private myData = 'my data'
   
-  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+  //This callback is called whenever the myData property of another component changes
   @GlobalStoreBeforeReceive('myData')
   onBeforeReceiveMyData(val:any, oldVal:any, options:{proceed:boolean}) {
 	if (someCondition) {
-	  //만약 이 코드가 실행되면 myData가 변경 내용을 수신하지 안는다.
+	  //If this code is executed, the change will not be received.
 	  options.proceed = false;
 	}
     console.log('onBeforeReceiveMyData called', val, oldVal, options);
@@ -687,11 +688,11 @@ private myData = 'this is my data'
 
 -Type: `function(val:any)`
 
--Function Parameter: `val:변경된 데이터`
+-Function Parameter: `val:a received value`
 
 -Default: `undefined`
 
--Description: *다른 컴포넌트에서 발생한 변경을 수신 측 속성에 설정한 직후에 호출되는 콜백함수. 변경을 수신하는 속성이 포함된 컴포넌트의 콜백이 호출된다. 만약 onBeforeReceive 콜백에서 options.proceed를 false로 설정했다면 이 콜백은 호출되지 안는다*
+-Description: _onReceived is a callback function that is called immediately after the change has been received from another. If the options.processed property is set to false in the onBeforeReceive callback, this callback will not be called._
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -706,7 +707,7 @@ private myData = 'this is my data'
   },
   pageStore:{
     myData:{
-	  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+	  //This callback is called whenever the myData property of another component changes
       onReceived: function(val) {
         console.log('onReceived for myData', val);
       }
@@ -723,7 +724,7 @@ private myData = 'this is my data'
   },
   globalStore:{
     myData:{
-	  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+	  //This callback is called whenever the myData property of another component changes
       onReceived: function(val) {
         console.log('onReceived for myData', val);
       }
@@ -744,7 +745,7 @@ private myData = 'this is my data'
   @PageStore()
   private myData = 'my data'
   
-  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+  //This callback is called whenever the myData property of another component changes
   @PageStoreReceived('myData')
   onReceivedMyData(val:any) {
     console.log('onReceivedMyData called', val);
@@ -759,7 +760,7 @@ private myData = 'this is my data'
   @GlobalStore()
   private myData = 'my data'
   
-  //다른 컴포넌트의 myData 값이 변경될 때마다 콜백이 호출됨
+  //This callback is called whenever the myData property of another component changes
   @PageStoreReceived('myData')
   onReceivedMyData(val:any) {
     console.log('onReceivedMyData called', val);
