@@ -12,8 +12,8 @@
 
 <br />
 
->This document is still being prepared.
->but for those of you who want to use this library quickly, please consult these demo projects.
+>__This document is still being prepared.
+>but for those of you who want to use this library quickly, please consult these demo projects.__
 
 * [Basic demo](https://github.com/sungjin70/scoped-store-basic-demo)
 
