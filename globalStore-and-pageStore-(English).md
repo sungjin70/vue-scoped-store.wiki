@@ -364,7 +364,7 @@ You can see an example of using deep in ToDoFilter.vue of the [to-do demo](https
 
 -Default: `false`
 
--Description: *the immediate option of the watch*
+-Description: *the immediate option of the [watch](https://vuejs.org/v2/api/#watch)*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -472,11 +472,12 @@ private myData = 'this is my data'
 
 -Type: `function(val:any, oldVal:any, options:{proceed:boolean})`
 
--Function Parameter: `val:변경된 데이터, oldVal: 변경 전 값, options: proceed의 값을 false로 설정하면 변경 값 전달을 하지 안음`
+-Function Parameter: `**val**:new value, **oldVal**: old value, options: If you set the _**proceed**_ property to false, the change will be not delivered.`
 
 -Default: `undefined`
 
--Description: *공유할 데이터를 전달하기 직전에 호출되는 콜백함수. 변경이 발생한 속성이 포함된 컴포넌트의 콜백이 호출된다.*
+-Description: *OnBeforeSend is a callback function called immediately before delivering data to be shared. *
+*ScopedStore uses [watch](https://vuejs.org/v2/api/#watch) to monitor changes in a property. Accordingly, the time point at which the onBefore Send callback is called may be considered the same as when the [watch](https://vuejs.org/v2/api/#watch) handler is called.*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -491,10 +492,10 @@ private myData = 'this is my data'
   },
   pageStore:{
     myData:{
-	  //myData 값이 변경될 때마다 콜백이 호출됨
+	  //this callback is called whenever myData's value changes
       onBeforeSend: function(val, oldVal, options) {
 	    if (someCondition) {
-	    //만약 이 코드가 실행되면 myData의 변경을 공유하지 않는다.
+	      //If this code is executed, the change will not be shared.
 	      options.proceed = false;
 	    }
         console.log('onBeforeSend for myData', val, oldVal, options);
@@ -512,10 +513,10 @@ private myData = 'this is my data'
   },
   globalStore:{
     myData:{
-	  //myData 값이 변경될 때마다 콜백이 호출됨
+	  //this callback is called whenever myData's value changes
       onBeforeSend: function(val, oldVal, options) {
 	    if (someCondition) {
-	    //만약 이 코드가 실행되면 myData의 변경을 공유하지 않는다.
+	      //If this code is executed, the change will not be shared.
 	      options.proceed = false;
 	    }
         console.log('onBeforeSend for myData', val, oldVal, options);
@@ -537,11 +538,11 @@ private myData = 'this is my data'
   @PageStore()
   private myData = 'my data'
   
-  //myData 값이 변경될 때마다 콜백이 호출됨
+  //this callback is called whenever myData's value changes
   @PageStoreBeforeSend('myData')
   onBeforeSendMyData(val:any, oldVal:any, options:{proceed:boolean}) {
 	if (someCondition) {
-	  //만약 이 코드가 실행되면 myData의 변경을 공유하지 않는다.
+	  //If this code is executed, the change will not be shared.
 	  options.proceed = false;
 	}
     console.log('onBeforeSendMyData called', val, oldVal, options);
@@ -556,11 +557,11 @@ private myData = 'this is my data'
   @GlobalStore()
   private myData = 'my data'
   
-  //myData 값이 변경될 때마다 콜백이 호출됨
+  //this callback is called whenever myData's value changes
   @GlobalStoreBeforeSend('myData')
   onBeforeSendMyData(val:any, oldVal:any, options:{proceed:boolean}) {
 	if (someCondition) {
-	  //만약 이 코드가 실행되면 myData의 변경을 공유하지 않는다.
+	  //If this code is executed, the change will not be shared.
 	  options.proceed = false;
 	}
     console.log('onBeforeSendMyData called', val, oldVal, options);
@@ -767,3 +768,4 @@ private myData = 'this is my data'
 
 </p>
 </details>  
+
