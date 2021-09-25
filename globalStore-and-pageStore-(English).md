@@ -1,3 +1,4 @@
+
 ScopedStore has two major containers for managing state, which are globalStore and pageStore.
 <br />
 The two state management containers have a lot in common in terms of concepts and ways of use.
@@ -363,7 +364,7 @@ You can see an example of using deep in ToDoFilter.vue of the [to-do demo](https
 
 -Default: `false`
 
--Description: *the immediate option of watch*
+-Description: *the immediate option of the watch*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -430,7 +431,7 @@ private myData = 'this is my data'
 
 -Default: `false`
 
--Description: *컴포넌트가 페이지 임을 알림. pageStore 전용 옵션. isPage가 지정되면 pageStore로 관리되는 속성들은 해당 컴포넌트가 destory될 때 같이 소멸됨*
+-Description: *Set whether the component is a page. PageStore only option. If the isPage is true, any properties managed by the pageStore disappear together when the component is destroyed.*
 
 <details>
 <summary>Usage without a decorator</summary>
