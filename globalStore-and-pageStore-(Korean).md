@@ -101,7 +101,7 @@ private myData = 'this is my data'
 
 -Description: *스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 속성 명을 명시적으로 지정 할 수 있다.*
 
-*path는 기본적인 속성 이름뿐 아니라 컴마(.)를 사용해 오브젝트 멤버에 대한 세부경로(a narrowed path)로 표현 할 수도 있다. 세부경로를 사용하면 오브젝트 안의 특정 멤버의 값만 송신 및 수신이 가능하다*
+*path는 기본적인 속성 이름뿐 아니라 컴마(.)를 사용해 오브젝트 멤버에 대한 세부경로(a narrowed path)로 표현 할 수도 있다. 세부경로를 사용하면 오브젝트 안쪽의 특정 멤버의 값만 송신 및 수신이 가능하다*
 ```
 private someObject = {
   strVal:'',
@@ -201,10 +201,10 @@ class ComponentA extends Vue {
 @Component
 class ComponentB extends Vue {
 
-    private myData:"this data is being used in another way"
+    private myData:"this data is being used in another way and is not shared"
 	
     @GlobalStore({path:'myData'})
-    private myAnotherData:""
+    private myAnotherData:"this data will be shared"
 
 }
 
