@@ -252,9 +252,8 @@ var ComponentA = new Vue({
 {path:'someObject.numberVal'} 
 {path:'someObject.nestedObj.nestedStrVal'} 
 {path:'someObject.nestedObj.nestedNumberVal'} 
-
 ```
-다음은 예를 보자.
+다음은 앞의 ComponentA와 상태를 공유하기 위해 세부경로를 이용하는 예다.
 ```js
 var ComponentB = new Vue({
   data: () => ({
@@ -266,7 +265,7 @@ var ComponentB = new Vue({
 })
 
 ```
-이렇게 하면 ComponentB의 myStrVar 속성은 ComponentA의 someObject.nestedObj.nestedStrVal와 값을 공유한다.
+ComponentB의 myStrVar 속성은 ComponentA의 someObject.nestedObj.nestedStrVal와 값을 공유한다.
 
 </p>
 </details>
