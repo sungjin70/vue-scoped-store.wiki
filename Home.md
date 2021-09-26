@@ -3,7 +3,7 @@
 
 * [globalStore-and-pageStore (English)](https://github.com/sungjin70/vue-scoped-store/wiki/globalStore-and-pageStore-(English))
 
-* [globalStore-and-pageStore (한글)](https://github.com/sungjin70/vue-scoped-store/wiki/globalStore-and-pageStore-(Korean))
+* [globalStore-and-pageStore (한글)](https://github.com/sungjin70/vue-scoped-store/wiki/globalStore-and-pageStore-(%ED%95%9C%EA%B8%80))
 
 * ScopedStore API for state management
 
