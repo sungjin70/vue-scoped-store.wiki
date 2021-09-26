@@ -227,7 +227,7 @@ This is an example of sharing data with myData of ComponentA by specifying `path
 <summary>narrowed path</summary>
 <p>
 
-*There is another application of path, which is called a narrowed path. The narrowed path is to specify the location of the object member as a full path using Comma(.). With this, it is possible to share only the value of a specific member inside the object.*
+*There is another application of path, which is called a narrowed path. The narrowed path is to specify the location of the object member as a full path connected by commas(.). with this, it is possible to share only the value of a specific member inside the object.*
 
 ```js
 var ComponentA = new Vue({
