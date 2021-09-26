@@ -102,49 +102,6 @@ private myData = 'this is my data'
 
 -Description: *스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 속성 명을 명시적으로 지정 할 수 있다.*
 
-*path의 또 다른 활용법으로 세부경로(a narrowed path)를 지정 할 수 있다. 세부경로는 컴마(.)를 사용해 오브젝트 멤버에 대한 위치를 구채적으로 명시하는 것이다. 이 방법으로 오브젝트 안쪽의 특정 멤버의 값만 송신 및 수신이 가능하게 할 수 있다*
-```js
-var ComponentA = new Vue({
-  data: () => ({
-	someObject:{
-	  strVal:'',
-	  numberVal:0,
-	  nestedObj :{
-		nestedStrVal:'',
-		nestedNumberVal:0
-	  }
-	}
-  }),
-  pageStore:{
-    someObject:{}
-  }
-})
-
-
-```
-위 소스처럼 someObject객체가 있다면 각 속성에 대하여 다음과 같은 path를 설정하는 것이 가능하다.
-```
-{path:'someObject.strVal'} 
-{path:'someObject.numberVal'} 
-{path:'someObject.nestedObj.nestedStrVal'} 
-{path:'someObject.nestedObj.nestedNumberVal'} 
-
-```
-다음은 예를 보자.
-```js
-var ComponentB = new Vue({
-  data: () => ({
-    myStrVar:''
-  }),
-  pageStore:{
-    myStrVar:{path:'someObject.nestedObj.nestedStrVal}
-  }
-})
-
-```
-이렇게 하면 ComponentB의 myStrVar 속성은 ComponentA의 someObject.nestedObj.nestedStrVal와 값을 공유한다.
-
-
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -263,6 +220,54 @@ ComponentB에서 myAnotherData의 path를 myData로 지정해서 ComponentA의 m
 
 </p>
 </details>  
+
+<details>
+<summary>세부경로(a narrowed path)</summary>
+<p>
+*path의 또 다른 활용법으로 세부경로(a narrowed path)를 지정 할 수 있다. 세부경로는 컴마(.)를 사용해 오브젝트 멤버에 대한 위치를 구채적으로 명시하는 것이다. 이 방법으로 오브젝트 안쪽의 특정 멤버의 값만 송신 및 수신이 가능하게 할 수 있다*
+```js
+var ComponentA = new Vue({
+  data: () => ({
+	someObject:{
+	  strVal:'',
+	  numberVal:0,
+	  nestedObj :{
+		nestedStrVal:'',
+		nestedNumberVal:0
+	  }
+	}
+  }),
+  pageStore:{
+    someObject:{}
+  }
+})
+
+
+```
+위 소스처럼 someObject객체가 있다면 각 속성에 대하여 다음과 같은 path를 설정하는 것이 가능하다.
+```
+{path:'someObject.strVal'} 
+{path:'someObject.numberVal'} 
+{path:'someObject.nestedObj.nestedStrVal'} 
+{path:'someObject.nestedObj.nestedNumberVal'} 
+
+```
+다음은 예를 보자.
+```js
+var ComponentB = new Vue({
+  data: () => ({
+    myStrVar:''
+  }),
+  pageStore:{
+    myStrVar:{path:'someObject.nestedObj.nestedStrVal}
+  }
+})
+
+```
+이렇게 하면 ComponentB의 myStrVar 속성은 ComponentA의 someObject.nestedObj.nestedStrVal와 값을 공유한다.
+
+</p>
+</details>
 
 
 
@@ -787,3 +792,4 @@ private myData = 'this is my data'
 
 </p>
 </details>  
+
