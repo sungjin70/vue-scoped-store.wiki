@@ -1,7 +1,7 @@
 
 globalStore와 pageStore의 ScopedStore가 제공하는 주요 상태관리 컨테이너이다.
 <br />
-두 상태 관리 컨테이너는 개념이나 사용 방법에 있어서 공통점이 많고 두 컨테이너 사이의 개념적인 차이는 상태가 유지되는 기간뿐이다.
+두 상태관리 컨테이너는 개념이나 사용 방법에 있어서 공통점이 많고 두 컨테이너 사이의 개념적인 차이는 상태가 유지되는 기간뿐이다.
 <br />
 globalStore에 의해 관리되는 상태는 어플리케이션이 종료될때까지 보존되는 반면 pageStore에 의해 관리되는 상태는 페이지 이동을 하면 사라진다.
 <br />
@@ -11,7 +11,7 @@ globalStore에 의해 관리되는 상태는 어플리케이션이 종료될때�
 
 ```
 @GlobalStore와 @PageStore는 globalStore와 pageStore 컨테이너를 직접 다루지않고 
-타입스크립트에서 간편하게 상태 관리를 하기 위한 데코레이터들 이다. 
+타입스크립트에서 간편하게 상태관리를 하기위한 데코레이터들이다. 
 @GlobalStore와 @PageStore로 작성한 코드는 빌드 후에 
 globalStore와 pageStore 컨테이너를 이용하는 자바스크립트로 변환된다.
 ```
@@ -102,24 +102,49 @@ private myData = 'this is my data'
 
 -Description: *스토어 속성이름. 기본적으로 path를 설정할 필요 없으나, 경우에 따라 특정 속성 이름을 이미 다른 변수가 사용하고 있을 수 있다. 이 옵션을 이용해 스토어 속성 명을 명시적으로 지정 할 수 있다.*
 
-*path는 기본적인 속성 이름뿐 아니라 컴마(.)를 사용해 오브젝트 멤버에 대한 세부경로(a narrowed path)로 표현 할 수도 있다. 세부경로를 사용하면 오브젝트 안쪽의 특정 멤버의 값만 송신 및 수신이 가능하다*
-```
-private someObject = {
-  strVal:'',
-  numberVal:0,
-  nestedObj :{
-    nestedStrVal:'',
-    nestedNumberVal:0
+*path의 또 다른 활용법으로 세부경로(a narrowed path)를 지정 할수 있다. 세부경로 컴마(.)를 사용해 오브젝트 멤버에 대한 위치를 구채적으로 명시하는 것이다. 이 방법으로 오브젝트 안쪽의 특정 멤버의 값만 송신 및 수신이 가능하게 할 수 있다*
+```js
+var ComponentA = new Vue({
+  data: () => ({
+	someObject:{
+	  strVal:'',
+	  numberVal:0,
+	  nestedObj :{
+		nestedStrVal:'',
+		nestedNumberVal:0
+	  }
+	}
+  }),
+  pageStore:{
+    someObject:{}
   }
-}
+})
+
+
 ```
-이런 구조의 오브젝트가 있다면 다음과 같은 path를 설정하는 것이 가능하다.
+위 소스처럼 someObject객체가 있다면 각 속성에 대하여 다음과 같은 path를 설정하는 것이 가능하다.
 ```
 {path:'someObject.strVal'} 
 {path:'someObject.numberVal'} 
 {path:'someObject.nestedObj.nestedStrVal'} 
 {path:'someObject.nestedObj.nestedNumberVal'} 
+
 ```
+다음은 예를 보자.
+```js
+var ComponentB = new Vue({
+  data: () => ({
+	myStrVar:''
+  }),
+  pageStore:{
+    myStrVar:{path:'someObject.nestedObj.nestedStrVal}
+  }
+})
+
+```
+이렇게 하면 ComponentB의 myStrVar 속성은 ComponentA의 someObject.nestedObj.nestedStrVal와 값을 공유한다.
+
+
 
 <details>
 <summary>Usage without a decorator</summary>
