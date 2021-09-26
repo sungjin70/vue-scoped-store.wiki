@@ -105,26 +105,6 @@ In this case, changes to myData values do not spread to other components, howeve
 
 -Description: *Specify a store name; it is not necessary to set `path` by default because the name of a property becomes its store name, but in some cases, a specific property name may already be used by another. this option allows you to explicitly specify the name of a store property.*
 
-*Path can be expressed as a narrowed path for object members using a comma (.) as well as a basic property name. the narrowed path allows only the value of the specific member inside a object to be sent and received*
-
-```
-private someObject = {
-  strVal:'',
-  numberVal:0,
-  nestedObj :{
-    nestedStrVal:'',
-    nestedNumberVal:0
-  }
-}
-```
-Say there is an object of this structure, it is possible to set the following path.
-```
-{path:'someObject.strVal'} 
-{path:'someObject.numberVal'} 
-{path:'someObject.nestedObj.nestedStrVal'} 
-{path:'someObject.nestedObj.nestedNumberVal'} 
-```
-
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -240,7 +220,59 @@ class ComponentB extends Vue {
 This is an example of sharing data with myData of ComponentA by specifying `path` of myAnotherData as myData in ComponentB.
 
 </p>
-</details>  
+</details>
+
+
+<details>
+<summary>narrowed path</summary>
+<p>
+
+*There is another application of path, which is called a narrowed path. The narrowed path is to specify the location of the object member as a full path using Comma(.). With this, it is possible to share only the value of a specific member inside the object.*
+
+```js
+var ComponentA = new Vue({
+  data: () => ({
+	someObject:{
+	  strVal:'',
+	  numberVal:0,
+	  nestedObj :{
+		nestedStrVal:'',
+		nestedNumberVal:0
+	  }
+	}
+  }),
+  pageStore:{
+    someObject:{}
+  }
+})
+
+
+```
+위 소스처럼 someObject객체가 있다면 각 속성에 대하여 다음과 같은 path를 설정하는 것이 가능하다.
+```
+{path:'someObject.strVal'} 
+{path:'someObject.numberVal'} 
+{path:'someObject.nestedObj.nestedStrVal'} 
+{path:'someObject.nestedObj.nestedNumberVal'} 
+```
+다음은 앞의 ComponentA와 상태를 공유하기 위해 세부경로를 이용하는 예다.
+```js
+var ComponentB = new Vue({
+  data: () => ({
+    myStrVar:''
+  }),
+  pageStore:{
+    myStrVar:{path:'someObject.nestedObj.nestedStrVal}
+  }
+})
+
+```
+ComponentB의 myStrVar 속성은 ComponentA의 someObject.nestedObj.nestedStrVal와 값을 공유한다.
+
+</p>
+</details>
+
+
 
 
 
