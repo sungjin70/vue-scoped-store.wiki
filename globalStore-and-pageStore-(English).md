@@ -248,14 +248,14 @@ var ComponentA = new Vue({
 
 
 ```
-위 소스처럼 someObject객체가 있다면 각 속성에 대하여 다음과 같은 path를 설정하는 것이 가능하다.
+If there is a someObject object like the above code, it is possible to set the following paths for each attribute.
 ```
 {path:'someObject.strVal'} 
 {path:'someObject.numberVal'} 
 {path:'someObject.nestedObj.nestedStrVal'} 
 {path:'someObject.nestedObj.nestedNumberVal'} 
 ```
-다음은 앞의 ComponentA와 상태를 공유하기 위해 세부경로를 이용하는 예다.
+The following is an example of using a narrowed path to share a state with ComponentA.
 ```js
 var ComponentB = new Vue({
   data: () => ({
@@ -267,7 +267,7 @@ var ComponentB = new Vue({
 })
 
 ```
-ComponentB의 myStrVar 속성은 ComponentA의 someObject.nestedObj.nestedStrVal와 값을 공유한다.
+ComponentB's myStrVar property shares the value with ComponentA's someObject.nestedObj.nestedStrVal.
 
 </p>
 </details>
