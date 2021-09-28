@@ -488,9 +488,13 @@ private myData = 'this is my data'
 
 `@PageStore decorator`
 ```ts
-  @AsPage()
-  private isPage = true
-	  
+
+@Page()
+@Component
+export default class extends Vue {
+...
+}
+
 ```
 
 </p>
