@@ -225,7 +225,7 @@ ComponentB에서 myAnotherData의 path를 myData로 지정해서 ComponentA의 m
 <summary>세부경로(narrowed path)</summary>
 <p>
 
-*path의 또 다른 활용법으로 세부경로(narrowed path)가 있다. 세부경로는 컴마(.)를 사용해 오브젝트 멤버에 대한 위치를 구채적으로 명시하는 것이다. 이 방법으로 오브젝트 안쪽의 특정 멤버의 값만 송신 및 수신이 가능하게 할 수 있다*
+*path의 또 다른 활용법으로 세부경로(narrowed path)가 있다. 세부경로는 컴마(.)를 사용해 오브젝트 멤버에 대한 위치를 전체 경로로 명시하는 것이다. 이 방법으로 오브젝트 안쪽의 특정 멤버의 값만 공유하게 할 수 있다*
 
 ```js
 var ComponentA = new Vue({
@@ -480,10 +480,12 @@ private myData = 'this is my data'
 
 
 `@PageStore decorator`
-```ts
-  @AsPage()
-  private isPage = true
-	  
+```ts  
+@Page()
+@Component
+export default class extends Vue {
+...
+} 
 ```
 
 </p>
@@ -793,4 +795,3 @@ private myData = 'this is my data'
 
 </p>
 </details>  
-
