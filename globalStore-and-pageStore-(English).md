@@ -1,10 +1,11 @@
+
 ScopedStore has two major containers for managing state, which are globalStore and pageStore.
 <br />
 The two state management containers have a lot in common in terms of concepts and methods of use.
 <br />
 The conceptual difference between the two is the period during which the state is maintained.
 <br />
-The state managed by the globalStore is retained until the application is terminated, while the state managed by pageStore disappears when you navigate to another page.
+The state managed by the globalStore is retained until the application is terminated, while the state managed by pageStore disappears when navigating to another page.
 <br />
 Except for this difference, the support properties are listed once because the options available on the globalStore and the pageStore are the same.
 
@@ -17,8 +18,8 @@ JavaScript code using globalStore and pageStore containers after build.
 ```
 
 
->[API demo](https://github.com/sungjin70/vue-scoped-store-demo) introduces the overall functionalities of the ScopedStore.
->Options described herein can also be found in the source of [the API demo](https://github.com/sungjin70/vue-scoped-store-demo).
+>[API demo](https://github.com/sungjin70/vue-scoped-store-demo) introduces the overall functionalities of ScopedStore.
+>Codes using the options described herein may be founded in [the API demo](https://github.com/sungjin70/vue-scoped-store-demo).
 
 
 <br />
@@ -30,6 +31,13 @@ JavaScript code using globalStore and pageStore containers after build.
 -Default: `both`
 
 -Description: *Sets `direction` in which the state flows; by default, properties exchange states with each other, but only transmit or receive as needed.*
+
+Option name | Description
+------------ | -------------
+both | the property can send and receive both
+read | The property can only receive from others
+write | The property can only send to others
+
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -226,7 +234,7 @@ This is an example of sharing data with myData of ComponentA by specifying `path
 <summary>narrowed path</summary>
 <p>
 
-*There is another application of path, which is called a narrowed path. The narrowed path is to specify the location of the object member as a full path connected by commas(.). with this, it is possible to share only the value of a specific member inside the object.*
+*There is another application of `path`, which is called a narrowed path. The narrowed path is to specify the location of the object member as a full path concatenated by commas(.). With this, it is possible to share only the value of a specific member inside the object.*
 
 ```js
 var ComponentA = new Vue({
@@ -283,7 +291,7 @@ ComponentB's myStrVar property shares the value with ComponentA's someObject.nes
 
 -Default: `false`
 
--Description: *Set whether to monitor changes in the properties nested within the target property. Internally, ScopedStore uses Vue's watch option to detect changes in property values. deep is used as a parameter in watch, so please refer to this document if you want to know more details.. [How to Watch Deep Data Structures in Vue](https://michaelnthiessen.com/how-to-watch-nested-data-vue/)*
+-Description: *Set whether to monitor changes in the properties nested within the target property. Internally, ScopedStore uses Vue's watch option to detect changes in property values. `deep` is used as a parameter in watch, so please refer to this document if you want to know more details. [How to Watch Deep Data Structures in Vue](https://michaelnthiessen.com/how-to-watch-nested-data-vue/)*
 
 
 
@@ -337,8 +345,8 @@ myData.data1 = 'change some'
 myData.someDeep.nestedData1 = 'change nested data1'
 myData.someDeep.nestedData2 = 'change nested data2'
 ```
-In this case, if the deep is set to true, ScopedStore detects and shares any changes within the object.
-You can see an example of using deep in ToDoFilter.vue of the [to-do demo](https://github.com/sungjin70/scoped-store-todo-demo-wod).
+In this case, if `deep` is set to true, ScopedStore detects and shares any changes within the object.
+You can see an example of using `deep` in ToDoFilter.vue of the [to-do demo](https://github.com/sungjin70/scoped-store-todo-demo-wod).
 
 </p>
 </details>  
@@ -462,7 +470,7 @@ private myData = 'this is my data'
 
 -Default: `false`
 
--Description: *Set whether the component is a page. This is only an option for pageStore, not globalStore. If _isPage_ is true, any properties managed by pageStore disappear together when the component is destroyed.*
+-Description: *Set whether the component is a page. This is only an option for pageStore, not globalStore. If `isPage` is true, any properties managed by pageStore disappear together when the component is destroyed.*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -805,4 +813,3 @@ export default class extends Vue {
 
 </p>
 </details>  
-
