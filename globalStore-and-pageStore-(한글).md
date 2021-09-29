@@ -18,7 +18,7 @@ globalStore와 pageStore 컨테이너를 이용하는 자바스크립트로 변�
 
 
 >[API데모](https://github.com/sungjin70/vue-scoped-store-demo)는 ScopedStore의 전반적인 기능들을 보여준다. 
->여기서 설명하는 옵션들 또한 API데모의 소스에서 확인 할 수 있다.
+>여기서 설명하는 옵션들을 사용한 코드들을 API데모에서 확인 할 수 있다.
 
 
 <br />
@@ -29,7 +29,14 @@ globalStore와 pageStore 컨테이너를 이용하는 자바스크립트로 변�
 
 -Default: `both`
 
--Description: *상태의 흐름 방향을 설정. 기본적으로 속성들은 상태를 서로 송신과 수신을 하지만 필요에 따라 송신만 하거나 수신만하도록 할 수 있음*
+-Description: *상태의 흐름 방향을 설정. 기본적으로 속성들은 상태를 서로 송신과 수신을 하지만 필요에 따라 송신만 하거나 수신만하도록 할 수 있음.*
+
+옵션 | 설명
+------------ | -------------
+both | 송신과 수신 모두 가능
+read | 수신만 가능
+write | 송신만 가능
+
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -260,7 +267,7 @@ var ComponentB = new Vue({
     myStrVar:''
   }),
   pageStore:{
-    myStrVar:{path:'someObject.nestedObj.nestedStrVal}
+    myStrVar:{path:'someObject.nestedObj.nestedStrVal'}
   }
 })
 
@@ -479,7 +486,7 @@ private myData = 'this is my data'
 <p>
 
 
-`@PageStore decorator`
+`@Page decorator`
 ```ts  
 @Page()
 @Component
@@ -795,3 +802,4 @@ export default class extends Vue {
 
 </p>
 </details>  
+
