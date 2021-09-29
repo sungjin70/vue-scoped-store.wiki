@@ -34,9 +34,9 @@ JavaScript code using globalStore and pageStore containers after build.
 
 Option name | Description
 ------------ | -------------
-both | the property can send and receive both
-read | The property can only receive from others
-write | The property can only send to others
+both | allow a property to send and receive both
+read | allow a property to only receive from others
+write | allow a property to only send to others
 
 
 <details>
@@ -813,3 +813,4 @@ export default class extends Vue {
 
 </p>
 </details>  
+
