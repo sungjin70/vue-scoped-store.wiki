@@ -1,11 +1,10 @@
-
 ScopedStore has two major containers for managing state, which are globalStore and pageStore.
 <br />
-The two state management containers have a lot in common in terms of concepts and ways of use.
+The two state management containers have a lot in common in terms of concepts and methods of use.
 <br />
 The conceptual difference between the two is the period during which the state is maintained.
 <br />
-The state managed by the globalStore is retained until the application is terminated, while the state managed by pageStore disappears when a page is moved to another page.
+The state managed by the globalStore is retained until the application is terminated, while the state managed by pageStore disappears when you navigate to another page.
 <br />
 Except for this difference, the support properties are listed once because the options available on the globalStore and the pageStore are the same.
 
@@ -30,7 +29,7 @@ JavaScript code using globalStore and pageStore containers after build.
 
 -Default: `both`
 
--Description: *Sets the direction in which the state flows; by default, properties exchange states with each other, but only transmit or receive as needed.*
+-Description: *Sets `direction` in which the state flows; by default, properties exchange states with each other, but only transmit or receive as needed.*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -262,7 +261,7 @@ var ComponentB = new Vue({
     myStrVar:''
   }),
   pageStore:{
-    myStrVar:{path:'someObject.nestedObj.nestedStrVal}
+    myStrVar:{path:'someObject.nestedObj.nestedStrVal'}
   }
 })
 
@@ -463,7 +462,7 @@ private myData = 'this is my data'
 
 -Default: `false`
 
--Description: *Set whether the component is a page. PageStore only option. If the isPage is true, any properties managed by the pageStore disappear together when the component is destroyed.*
+-Description: *Set whether the component is a page. This is only an option for pageStore, not globalStore. If _isPage_ is true, any properties managed by pageStore disappear together when the component is destroyed.*
 
 <details>
 <summary>Usage without a decorator</summary>
@@ -514,7 +513,7 @@ export default class extends Vue {
 
 -Description: _OnBeforeSend is a callback function called immediately before delivering data to be shared._
 
-*ScopedStore uses [watch](https://vuejs.org/v2/api/#watch) to monitor changes in a property. Accordingly, the time point at which the onBefore Send callback is called may be considered the same as when the [watch](https://vuejs.org/v2/api/#watch)'s handler is called.*
+*ScopedStore uses [watch](https://vuejs.org/v2/api/#watch) to monitor changes in a property. Accordingly, the time point at which the onBeforeSend callback is called may be considered the same as when the [watch](https://vuejs.org/v2/api/#watch)'s handler is called.*
 
 <details>
 <summary>Usage without a decorator</summary>
