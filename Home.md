@@ -1,7 +1,5 @@
 ## Welcome to the ScopedStore wiki!
 
-![architecture](https://github.com/sungjin70/vue-scoped-store/blob/main/CopedStore.png)
-
 * [globalStore-and-pageStore (English)](https://github.com/sungjin70/vue-scoped-store/wiki/globalStore-and-pageStore-(English))
 
 * [globalStore-and-pageStore (한글)](https://github.com/sungjin70/vue-scoped-store/wiki/globalStore-and-pageStore-(%ED%95%9C%EA%B8%80))
