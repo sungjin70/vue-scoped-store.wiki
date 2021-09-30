@@ -1,4 +1,8 @@
 
+
+![architecture](https://github.com/sungjin70/vue-scoped-store/blob/main/CopedStore.png)
+
+
 ScopedStore has two major containers for managing state, which are globalStore and pageStore.
 <br />
 The two state management containers have a lot in common in terms of concepts and methods of use.
