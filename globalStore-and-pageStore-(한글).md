@@ -1,6 +1,6 @@
 
 
-![architecture](https://github.com/sungjin70/vue-scoped-store/blob/main/CopedStore.png)
+![architecture](https://github.com/sungjin70/vue-scoped-store/blob/main/CopedStore.m.png)
 
 
 globalStore와 pageStore는 ScopedStore가 제공하는 주요 상태관리 컨테이너이다.
