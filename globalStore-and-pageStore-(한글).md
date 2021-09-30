@@ -1,5 +1,9 @@
 
-globalStore와 pageStore의 ScopedStore가 제공하는 주요 상태관리 컨테이너이다.
+
+![architecture](https://github.com/sungjin70/vue-scoped-store/blob/main/CopedStore.png)
+
+
+globalStore와 pageStore는 ScopedStore가 제공하는 주요 상태관리 컨테이너이다.
 <br />
 두 상태관리 컨테이너는 개념이나 사용 방법에 있어서 공통점이 많고 두 컨테이너 사이의 개념적인 차이는 상태가 유지되는 기간뿐이다.
 <br />
